@@ -277,7 +277,17 @@ details[open] summary::before{content:"▾ "}
 .share-box label{font-size:.75rem;font-weight:700;flex-basis:100%}
 .share-box input{flex:1;min-width:0;font:inherit;font-size:.85rem;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 @media(max-width:340px){.hex .uname{font-size:.54rem;letter-spacing:-.01em}}
-.hex .uname .l{display:none}.hex .uname .s{display:inline}
+.hex .uname{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;font-size:.78rem;font-weight:600;border-radius:99px;background:var(--panel);border:1px solid var(--line)}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--k);flex:none}
+.chip[aria-pressed=true]{border-color:var(--a);background:var(--a-grad);font-weight:800}
+.search{display:flex;flex-direction:column;gap:6px;margin:12px 0 4px}
+.search label{font-family:"Unbounded",system-ui,sans-serif;font-weight:700;font-size:.78rem}
+.search input{font:inherit;font-size:1rem;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-width:0;width:100%}
+.qchips{display:flex;gap:6px;flex-wrap:wrap}
+.qrow{width:100%;margin-top:8px}
+.badge{font-family:Inter,sans-serif;font-size:.66rem;font-weight:700;background:var(--soft);border-radius:99px;padding:1px 8px;margin-left:4px;white-space:nowrap}
 body[data-mode=solo] [data-only=duo]{display:none!important}
 body[data-mode=solo] .duo{grid-template-columns:minmax(0,520px);justify-content:center}
 </style>
@@ -291,6 +301,7 @@ body[data-mode=solo] .duo{grid-template-columns:minmax(0,520px);justify-content:
 </div>
 <h1>Duo TFT Set 19</h1>
 <div class="filters" id="modes" style="margin-top:8px"></div>
+<div class="search"><label for="q">Cerca un campione</label><input id="q" type="search" placeholder="Scrivi un campione, es. Olaf" autocomplete="off" autocapitalize="off" spellcheck="false"><div id="qres" aria-live="polite"></div></div>
 <p class="muted">Comp e statistiche da topmeta.gg, patch 19.1c (14 dic 2026). Nota: il posizionamento esagono per esagono non è incluso nei dati esportati, quindi è ricostruito per fase, ruolo, oggetti e minacce avversarie.</p>
 <div class="share-box" id="shareBox" hidden>
  <label for="codeOut">Il tuo codice: mandalo alla compagna</label>
@@ -676,6 +687,7 @@ function buildBoard(c,who){
      <div class="zone-band zone-back"></div>
      <div class="units${isRight?" mir":""}" aria-label="Scacchiera TFT 4x7">${emptyCells}${unitButtons}</div>
    </div>
+   <div class="legend">${placed.slice().sort((a,b)=>(b.unit[0]===mainCarryName)-(a.unit[0]===mainCarryName)||hasItems(b.unit)-hasItems(a.unit)).map(({unit:x})=>`<button type="button" class="chip" data-who="${who}" data-unit="${x[0]}" aria-pressed="${sel[who]==x[0]}" style="--k:var(--c${C[x[0]][0]})"><i></i>${x[0]}</button>`).join("")}</div>
    <p class="board-caption">⭐ Carry principale · I puntini sotto l'icona indicano gli oggetti · Tocca un campione per nome intero, tratti e stelle</p>
  </div>`;
 }
@@ -842,6 +854,24 @@ $("newGameBtn").addEventListener("click",()=>{
  render();
 });
 
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f.'’\s]/g,"");
+function showSearch(){
+ const nq=norm($("q").value), box=$("qres");
+ if(!nq){box.innerHTML="";return;}
+ const names=Object.keys(C).filter(n=>norm(n).includes(nq));
+ const exact=names.find(n=>norm(n)===nq);
+ if(!names.length){box.innerHTML=`<p class="muted">Nessun campione trovato.</p>`;return;}
+ if(names.length>1&&!exact){box.innerHTML=`<div class="qchips">${names.slice(0,12).map(n=>`<button type="button" class="pill-btn" data-q="${n}">${n}</button>`).join("")}</div>`;return;}
+ const name=exact||names[0], u=C[name];
+ const rows=[...M.map(c=>[c,"duo"]),...MS.map(c=>[c,"solo"])].filter(([c])=>c.u.some(x=>x[0]===name)).sort((x,y)=>x[0].avg-y[0].avg);
+ box.innerHTML=`<p class="info" style="margin-top:6px"><b>${name}</b> · costo ${u[0]} oro · ${u[1].join(", ")}${u[2]?`<br>🔒 ${u[2]}`:""}</p>`+
+  (rows.length?rows.map(([c,m])=>{
+   const x=c.u.find(y=>y[0]===name);
+   const its=x[1]?x[1].split(" ").map(k=>IT[k][0]).join(", "):"";
+   return `<button type="button" class="pick qrow" data-go="${m}:${c.id}:${name}"><b>${c.n} <span class="badge">${m=="duo"?"Double Up":"Solo"}</span></b><span>media ${f(c.avg.toFixed(2))} · top 4 ${f(c.t4)}%</span><span>${x[1]?"Porta oggetti: "+its:"Senza oggetti: supporto o tank"}${c.early.includes(name)?" · c'è già nelle fasi 2–3":""}</span></button>`;
+  }).join(""):`<p class="muted" style="margin-top:6px">Questo campione non è in nessuna comp salvata.</p>`);
+}
+$("q").addEventListener("input",showSearch);
 $("bar").addEventListener("click",e=>{e.preventDefault();$("duo").scrollIntoView({behavior:"smooth"})});
 
 document.addEventListener("click",e=>{
@@ -856,6 +886,8 @@ document.addEventListener("click",e=>{
  if(!t)return;
  const d=t.dataset;
  if(d.tab){activeTab=d.tab;render();return;}
+ if(d.q){$("q").value=d.q;showSearch();return;}
+ if(d.go){const [m,id,nm]=d.go.split(":");mode=m;if(m==="solo")meS=id;else{me=id;her=null;}sel={me:nm};own={};phase.me="late";render();$("duo").scrollIntoView({behavior:"smooth"});return;}
  if(d.mode){mode=d.mode;sel={};render();return;}
  if(d.f)filter=d.f;
  else if(d.p)prob=d.p;
