@@ -1,0 +1,773 @@
+<title>Duo TFT Set 19</title>
+<meta name="claude:search" content="Guida interattiva in italiano per TFT Set 19 Double Up: scegli la tua comp e la pagina propone quella della compagna senza campioni in comune. Mostra plancia a esagoni con le posizioni, oggetti da spuntare, piano per fase e consigli per il finale. Simile a un tool di comp di Teamfight Tactics.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#16834a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Unbounded:wght@700;800&display=swap">
+<style>
+:root{
+  --bg:#f3f1fb;--panel:#ffffff;--soft:#ece9f8;--ink:#1a1438;--muted:#5f5881;--line:#d9d4ee;
+  --me:#16834a;--me-soft:rgba(22,131,74,.14);--me-grad:rgba(22,131,74,.24);--me-line:rgba(22,131,74,.45);
+  --her:#d63384;--her-soft:rgba(214,51,132,.14);--her-grad:rgba(214,51,132,.24);--her-line:rgba(214,51,132,.45);
+  --warn:#955700;
+  --c1:#6f7688;--c2:#10805a;--c3:#1b66bd;--c4:#8d2bbd;--c5:#a56d00;--c7:#c92f2f;
+  --on:#ffffff;--p1:#ff4fa3;--p2:#ffb03a;--p3:#2fd9c0;--p4:#6c7bff;
+  --front-ink:#b42323;--back-ink:#1b5fb0;
+  --front-bg:rgba(239,68,68,.09);
+  --back-bg:rgba(59,130,246,.09);
+  --empty-hex:rgba(26,20,56,.07);
+  --empty-inner:rgba(255,255,255,.55);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d0a1f;--panel:#19143a;--soft:#231d4b;--ink:#f3f0ff;--muted:#aca4d4;--line:#362d6b;
+    --me:#47d982;--me-soft:rgba(71,217,130,.16);--me-grad:rgba(71,217,130,.24);--me-line:rgba(71,217,130,.45);
+    --her:#ff78b7;--her-soft:rgba(255,120,183,.16);--her-grad:rgba(255,120,183,.24);--her-line:rgba(255,120,183,.45);
+    --warn:#ffc35c;
+    --c1:#aab1c2;--c2:#3ddc9c;--c3:#5db0ff;--c4:#dc86ff;--c5:#ffcb45;--c7:#ff7272;
+    --on:#0d0a1f;
+    --front-ink:#ff9a9a;--back-ink:#8fbfff;
+    --front-bg:rgba(248,113,113,.13);
+    --back-bg:rgba(96,165,250,.13);
+    --empty-hex:rgba(255,255,255,.10);
+    --empty-inner:rgba(25,20,58,.65);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  background:
+    radial-gradient(900px 420px at 0% 0%,rgba(255,79,163,.15),transparent 70%),
+    radial-gradient(800px 420px at 100% 8%,rgba(47,217,192,.14),transparent 70%),
+    var(--bg);
+  color:var(--ink);
+  font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:max(18px,env(safe-area-inset-top,0px));
+  padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));
+}
+main{max-width:940px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1,h2,h3{font-family:"Unbounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;margin:0;line-height:1.15}
+h1{
+  font-size:clamp(1.8rem,7.5vw,3rem);
+  font-weight:800;
+  margin:4px 0 8px;
+  color:var(--ink);
+  background:linear-gradient(95deg,var(--me),var(--c4) 45%,var(--her));
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+h2{font-size:1.02rem;margin-bottom:10px}
+h3{font-size:1.08rem}
+p{margin:0}
+.muted{color:var(--muted);font-size:.83rem}
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.reset-btn{padding:7px 13px;font-size:.8rem;font-weight:700;border-radius:99px;background:var(--soft);border:1px solid var(--line);display:inline-flex;align-items:center;gap:5px}
+.reset-btn:active{transform:scale(.97)}
+.ios-hint{display:none;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.86rem}
+.eq{display:flex;align-items:flex-end;gap:3px;height:22px;flex:1;max-width:260px}
+.eq i{flex:1;max-width:12px;border-radius:3px 3px 0 0;background:var(--p4);height:40%;animation:eq 1.6s ease-in-out infinite alternate;transform-origin:bottom}
+.eq i:nth-child(4n+1){background:var(--p1);height:80%;animation-delay:-.4s}
+.eq i:nth-child(4n+2){background:var(--p2);height:55%;animation-delay:-1s}
+.eq i:nth-child(4n+3){background:var(--p3);height:100%;animation-delay:-.7s}
+@keyframes eq{to{transform:scaleY(.35)}}
+@media (prefers-reduced-motion:reduce){.eq i{animation:none}}
+button{
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-appearance:none;
+  appearance:none;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+button:focus-visible,summary:focus-visible,#bar:focus-visible{outline:2px solid var(--me);outline-offset:2px}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.filters button{padding:7px 13px;font-size:.82rem;border-radius:99px}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:9px}
+.pick{text-align:left;padding:11px;display:flex;flex-direction:column;gap:5px;min-width:0;border-width:2px;transition:transform .12s}
+.pick:active{transform:scale(.98)}
+.pick b{font-family:"Unbounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:.78rem;line-height:1.3}
+.pick span{font-size:.75rem;color:var(--muted)}
+.pick .mini{display:flex;gap:3px}
+.mini i{
+  width:19px;height:21px;
+  -webkit-clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  background:var(--k);color:var(--on);font:800 .6rem/21px Inter,sans-serif;text-align:center;font-style:normal;
+}
+.pick[aria-pressed=true]{border-color:var(--me);background:var(--me-soft)}
+#partners .pick[aria-pressed=true]{border-color:var(--her);background:var(--her-soft)}
+
+/* Switch mobile Tu | Lei */
+.mobile-tabs{display:none;grid-template-columns:1fr 1fr;gap:8px;background:var(--soft);padding:5px;border-radius:16px;border:1px solid var(--line);margin-bottom:12px}
+.mobile-tabs button{border:0;background:transparent;padding:10px 12px;border-radius:12px;font-weight:800;font-size:.86rem;display:flex;align-items:center;justify-content:center;gap:6px}
+.mobile-tabs button[data-tab="me"][aria-pressed=true]{background:var(--me);color:var(--on)}
+.mobile-tabs button[data-tab="her"][aria-pressed=true]{background:var(--her);color:var(--on)}
+@media (max-width:760px){
+  .mobile-tabs{display:grid}
+  .duo .card[data-hidden="1"]{display:none}
+}
+
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:18px;align-items:start;scroll-margin-top:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:15px;display:flex;flex-direction:column;gap:13px;min-width:0}
+.card.me{--a:var(--me);--a-grad:var(--me-grad);--a-line:var(--me-line)}
+.card.her{--a:var(--her);--a-grad:var(--her-grad);--a-line:var(--her-line)}
+.head{margin:-15px -15px 0;padding:15px;border-radius:19px 19px 0 0;background:linear-gradient(135deg,var(--a-grad),var(--panel));border-bottom:2px dashed var(--line);display:flex;flex-direction:column;gap:6px}
+.who{align-self:flex-start;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--a);color:var(--on);border-radius:99px;padding:2px 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.75rem;background:var(--soft);border-radius:99px;padding:3px 10px 3px 3px;display:flex;gap:6px;align-items:center}
+.tag b{background:var(--a,var(--p4));color:var(--on);border-radius:99px;min-width:20px;text-align:center;font-size:.72rem}
+
+/* Controlli plancia: Fase, Carry side, Threat */
+.board-controls{display:flex;flex-direction:column;gap:8px;background:var(--soft);padding:10px;border-radius:14px;border:1px solid var(--line)}
+.ctrl-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.ctrl-group{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.pill-btn{padding:5px 10px;font-size:.75rem;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-weight:600}
+.pill-btn[aria-pressed=true]{background:var(--a);border-color:var(--a);color:var(--on);font-weight:700}
+.threat-label{font-size:.73rem;font-weight:700;color:var(--muted)}
+
+/* Scacchiera 28 esagoni reali */
+.board-wrap{display:flex;flex-direction:column;gap:6px}
+.board-shell{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.zone-band{position:absolute;left:0;right:0;pointer-events:none;display:flex;align-items:flex-start;justify-content:flex-end;padding:4px 8px;font-size:.64rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.zone-front{top:0;height:50%;background:var(--front-bg);border-bottom:1px dashed var(--line)}
+.zone-back{bottom:0;height:50%;background:var(--back-bg)}
+.units{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  grid-template-rows:repeat(4,auto);
+  gap:6px 2px;
+  padding:14px 16px 14px 6px;
+}
+.cell-empty{
+  grid-column:var(--x);
+  grid-row:var(--y);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  padding-top:2px;
+  pointer-events:none;
+}
+.cell-empty[data-even="1"]{transform:translateX(14%)}
+.cell-empty[data-even="-1"]{transform:translateX(-14%)}
+.cell-empty i{
+  position:relative;
+  width:min(100%,44px);
+  height:48px;
+  -webkit-clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  background:var(--empty-hex);
+  display:block;
+}
+.cell-empty i::before{
+  content:"";
+  position:absolute;
+  inset:2px;
+  -webkit-clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  background:var(--empty-inner);
+}
+.hex{
+  position:relative;
+  z-index:2;
+  width:100%;min-width:0;border:0;background:none;padding:2px 0 3px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:.66rem;line-height:1.15;text-align:center;
+  grid-column:var(--x);grid-row:var(--y);
+  transition:transform .15s;
+}
+.hex[data-even="1"]{transform:translateX(14%)}
+.hex[data-even="-1"]{transform:translateX(-14%)}
+.hex-badge-wrap{position:relative;width:min(100%,44px);height:48px;display:flex;align-items:center;justify-content:center}
+.hex i{
+  position:relative;width:100%;height:100%;
+  -webkit-clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  background:var(--k);display:flex;align-items:center;justify-content:center;font-style:normal;
+  transition:transform .12s;
+}
+.hex i::before{
+  content:"";position:absolute;inset:3px;
+  -webkit-clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  background:var(--panel);
+  opacity:.88;
+}
+.hex i em{position:relative;z-index:1;font:800 .78rem "Unbounded",sans-serif;font-style:normal;color:var(--ink)}
+.star-tag{position:absolute;top:-5px;right:-4px;z-index:3;font-size:.74rem;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.item-dots{position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:2px;background:var(--panel);padding:1px 4px;border-radius:99px;border:1px solid var(--line)}
+.item-dots b{width:5px;height:5px;border-radius:50%;background:var(--a)}
+.hex[aria-pressed=true] i{transform:scale(1.1)}
+.hex .uname{font-weight:700;font-size:.66rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hex[aria-pressed=true] .uname{font-weight:800;color:var(--k)}
+.board-caption{font-size:.72rem;color:var(--muted);text-align:center}
+@media(max-width:430px){
+  .units{gap:5px 1px;padding:12px 12px 12px 4px}
+  .cell-empty i,.hex-badge-wrap{width:min(100%,38px);height:42px}
+  .hex i em{font-size:.72rem}
+  .hex .uname{font-size:.65rem}
+}
+
+.info{font-size:.85rem;background:var(--soft);border-radius:12px;padding:10px 12px}
+.tip{font-size:.86rem;border:1px solid var(--a-line);border-radius:12px;padding:10px 12px}
+.label{font-family:"Unbounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-weight:700;font-size:.74rem;margin-bottom:8px}
+ul{margin:0;padding-left:18px}li{margin-bottom:6px}
+.steps{list-style:none;padding:0;counter-reset:s;display:flex;flex-direction:column;gap:7px}
+.steps li{counter-increment:s;display:flex;gap:10px;font-size:.86rem;padding:8px 10px;border-radius:12px;border:1px solid transparent;background:var(--soft);opacity:.78;transition:all .15s}
+.steps li.active-step{opacity:1;border-color:var(--a);background:var(--a-grad);font-weight:600}
+.steps li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--a);color:var(--on);font-weight:800;font-size:.72rem;display:flex;align-items:center;justify-content:center}
+.step-meta{display:block;font-size:.75rem;color:var(--muted);font-weight:600;margin-top:2px}
+.steps li.active-step .step-meta{color:var(--ink)}
+
+.item{padding:7px 8px;margin:2px 0;font-size:.86rem;border-radius:10px;cursor:pointer;display:flex;align-items:flex-start;gap:8px;touch-action:manipulation}
+.item input[type=checkbox]{margin-top:3px;accent-color:var(--a);width:17px;height:17px;cursor:pointer;flex:none}
+.item.done{opacity:.5}
+.item.done b{text-decoration:line-through}
+.item b{display:block}
+.rec{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:3px}
+.rec span{font-size:.72rem;background:var(--soft);border-radius:6px;padding:1px 8px;color:var(--muted)}
+details{border-top:1px solid var(--line);padding-top:6px}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;padding:6px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--muted)}
+details[open] summary::before{content:"▾ "}
+.warn{color:var(--warn);font-weight:600}
+.check{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.check>div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:.85rem}
+#fix{margin-top:12px}
+#bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  background:var(--panel);color:var(--ink);text-decoration:none;font-size:.82rem;
+  border-top:1px solid var(--line);
+  padding:12px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:center;
+}
+#bar::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--p1),var(--p2),var(--p3),var(--p4))}
+#bar span:nth-child(1) b{color:var(--me)}
+#bar span:nth-child(2) b{color:var(--her)}
+
+.units.mir{padding:14px 6px 14px 16px}
+@media(max-width:430px){.units.mir{padding:12px 4px 12px 12px}}
+.zone-legend{display:flex;justify-content:space-between;gap:8px;font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.zone-legend .zf{color:var(--front-ink)}.zone-legend .zb{color:var(--back-ink)}
+.hex .uname .s{display:none}
+@media(max-width:430px){.hex .uname .l{display:none}.hex .uname .s{display:inline}.hex .uname{font-size:.62rem}}
+.hex[aria-pressed=true] .hex-badge-wrap{filter:drop-shadow(0 0 1.5px var(--a)) drop-shadow(0 0 2px var(--a))}
+.hex.miss .hex-badge-wrap{opacity:.38}
+.own-tag{position:absolute;top:-5px;left:-5px;z-index:3;font-size:.62rem;font-weight:800;line-height:1.3;background:var(--a);color:var(--on);border-radius:99px;padding:0 5px}
+.reminder{font-size:.8rem;border-left:3px solid var(--a);background:var(--soft);padding:8px 10px;border-radius:8px}
+.own-row{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.reset-btn[hidden],.share-box[hidden]{display:none}
+.top-btns{display:flex;gap:6px;flex-wrap:wrap}
+.share-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
+.share-box label{font-size:.75rem;font-weight:700;flex-basis:100%}
+.share-box input{flex:1;min-width:0;font:inherit;font-size:.85rem;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+@media(max-width:340px){.hex .uname{font-size:.54rem;letter-spacing:-.01em}}
+</style>
+
+<main>
+<noscript><div class="ios-hint" style="display:block">⚠️ <b>Stai aprendo il file nell'anteprima di iOS (QuickLook)</b>, che disattiva i pulsanti interattivi. Tocca <b>Condividi → Apri in Safari</b> per usare l'app.</div></noscript>
+<header>
+<div class="top-bar">
+  <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="top-btns"><button type="button" class="reset-btn" id="undoBtn" hidden>↶ Annulla</button><button type="button" class="reset-btn" id="shareBtn">🔗 Codice coppia</button><button type="button" class="reset-btn" id="newGameBtn">↻ Nuova partita</button></div>
+</div>
+<h1>Duo TFT Set 19</h1>
+<p class="muted">Comp e statistiche da topmeta.gg, patch 19.1c (14 dic 2026). Nota: il posizionamento esagono per esagono non è incluso nei dati esportati, quindi è ricostruito per fase, ruolo, oggetti e minacce avversarie.</p>
+<div class="share-box" id="shareBox" hidden>
+ <label for="codeOut">Il tuo codice: mandalo alla compagna</label>
+ <input id="codeOut" readonly><button type="button" class="reset-btn" id="copyCode">Copia</button>
+ <label for="codeIn">Codice ricevuto: incollalo qui e i ruoli si scambiano</label>
+ <input id="codeIn" placeholder="es. jax-draven"><button type="button" class="reset-btn" id="useCode">Usa</button>
+ <span class="muted" id="codeMsg" style="flex-basis:100%"></span>
+</div>
+</header>
+<section>
+<h2>1. Scegli la tua comp</h2>
+<div class="filters" id="filters"></div>
+<div class="list" id="mine"></div>
+</section>
+<section>
+<h2>2. La comp della tua compagna</h2>
+<p class="muted" id="why" style="margin-bottom:10px"></p>
+<div class="list" id="partners"></div>
+</section>
+<section>
+  <div class="mobile-tabs" id="mobileTabs" role="tablist" aria-label="Scegli plancia da visualizzare">
+    <button type="button" data-tab="me" aria-pressed="true">🟢 Tu</button>
+    <button type="button" data-tab="her" aria-pressed="false">🩷 Lei</button>
+  </div>
+  <div class="duo" id="duo"></div>
+</section>
+<section>
+<h2>3. Controllo di coppia</h2>
+<div class="check" id="check"></div>
+</section>
+<section>
+<h2>4. Perdete nel finale?</h2>
+<p class="muted" style="margin-bottom:10px">Tocca quello che succede più spesso. Sono consigli generali di TFT.</p>
+<div class="filters" id="probs"></div>
+<div class="card" id="fix"></div>
+</section>
+<p class="muted">Nomi italiani di campioni, tratti e sblocchi da op.gg; oggetti e ricette da littlebuddybot.com. Per la sincronizzazione in tempo reale tra i due telefoni serve pubblicare la pagina su un hosting web con salvataggio cloud condiviso.</p>
+</main>
+<a id="bar" href="#duo" aria-live="polite"></a>
+<script>
+const SP="M.C. Spada",AR="Arco ricurvo",BA="Bastone colossale",LA="Lacrima della dea",CO="Cotta di maglia",MA="Mantello di Negatron",CI="Cintura del gigante",GU="Guantoni",PA="Spatola";
+const IT={bb:["Buff blu",LA,LA],jg:["Guanto ingioiellato",GU,BA],ah:["Elmo adattivo",LA,MA],sh:["Lancia di Shojin",LA,SP],mo:["Morellonomicon",CI,BA],vs:["Bastone del Vuoto",AR,LA],bt:["Bramasangue",SP,MA],st:["Pegno di Sterak",SP,CI],tr:["Determinazione titanica",AR,CO],wa:["Armatura di Warmog",CI,CI],sv:["Corazza spirituale",CI,LA],ga:["Lastrapietra del gargoyle",CO,MA],hj:["Mano della giustizia",LA,GU],sf:["Mazzafrusto dell'Assaltatore",CI,GU],ie:["Frammento d'infinito",SP,GU],db:["Lama mortale",SP,SP],lw:["Sussurro fatale",AR,GU],ev:["Velo costante",MA,CI],su:["Mantello del Sole",CO,CI],aa:["Scettro dell'arcangelo",BA,LA],cg:["Corona reale",BA,CO],rb:["Buff rosso",AR,AR],gr:["Furia di Guinsoo",AR,BA],gs:["Uccisore di giganti",AR,SP],kf:["Furia del kraken",AR,MA],qs:["Argento vivo",MA,GU],pv:["Voto del Protettore",CO,LA],en:["Fine della notte",SP,CO],eb:["Emblema dei Beach Pop",PA,LA],ep:["Emblema dei Pentakill",PA,SP],ra:["Copricapo di Rabadon",BA,BA]};
+const AL="Arcanista",CL="Classico",BG="Guardia del corpo",CH="Coreografo",JU="Colosso",FR="Frontman",SL="Uccisore",TS="Colpo strategico",SW="Colpocelere",EN="Bis!",RE="Rinnegato",BP="Beach Pop",HS="Heartsteel",PK="Pentakill",RK="Rock",IS="Ionic Spark",KD="K/DA",TD="True Damage",HP="Hyperpop",IL="Illbeats",JZ="Jazz",MG="Manager";
+
+const C={
+ "Sona":[7,["Produttore","Collaboratore"],"Livello 10, e i campioni Collaborazione si ispirano 20 volte"],
+ "Smeech":[7,[JZ,SL],"Livello 9 con 9 o più tratti non unici attivi"],
+ "Mel":[4,["R&B",AL]],
+ "Dr. Mundo":[5,["Magnate della discografia",MG]],
+ "Leona":[4,[KD,BG,MG]],
+ "Garen":[4,["Onda sintetica",CH]],
+ "Galio":[3,[JZ,FR]],
+ "K'Sante":[3,[HS,BG]],
+ "Swain":[3,[RK,AL,FR]],
+ "Nidalee":[5,["Mariachi",CH]],
+ "Viego":[3,[PK,CH,SL]],
+ "Briar":[3,[IS,SL]],
+ "Yone":[4,[HS,SL]],
+ "Amumu":[3,["Emo"]],
+ "Yasuo":[4,[TD,SL],"Livello 7 e 6 livelli stella unici di True Damage o Uccisore"],
+ "Camille":[2,[RK,SL]],
+ "Kayn":[1,[HS,SL]],
+ "Ashe":[2,[BP,SW],"Un campione Beach Pop con 2 oggetti"],
+ "Lulu":[2,[HP,CH],"Fai lanciare 10 abilità ai campioni Hyperpop con il tratto attivo"],
+ "Annie":[2,[IS,AL,JU]],
+ "Taric":[1,[BP,JU]],
+ "Zac":[4,[BP,JU],"Livello 7 e 5 campioni diversi Beach Pop o Colosso"],
+ "Yorick":[4,[PK,JU]],
+ "Syndra":[3,[BP,CH]],
+ "Ziggs":[1,[HP,AL,SW]],
+ "Draven":[3,[IL,TS]],
+ "Kai'Sa":[3,[KD,TS]],
+ "Vayne":[4,[RK,TS],"Livello 7 e 5 livelli stella unici di Rock o Colpo strategico"],
+ "Braum":[3,[IL,JU]],
+ "Illaoi":[2,[IL,FR]],
+ "Olaf":[1,[PK,RK,JU]],
+ "Yuumi":[4,[IL,EN]],
+ "Taliyah":[5,[BP,EN],"Un campione di ogni costo inizia il combattimento su un esagono Beach Pop"],
+ "Graves":[4,[BP,RE]],
+ "Pyke":[5,[RK,RE],"Livello 7 e 85 o più oro a fine combattimento"],
+ "Renekton":[2,[BP,FR]],
+ "Twisted Fate":[5,["Tango",TS]],
+ "Gnar":[1,[PK,TS]],
+ "Kayle":[4,[PK,SW],"Livello 7 e 4 campioni diversi Pentakill o Colpocelere"],
+ "Locke":[4,[RK,SW]],
+ "Mordekaiser":[5,[PK],"9 livelli stella unici di campioni Pentakill"],
+ "Karthus":[2,[PK,AL]],
+ "Jax":[2,["EDM",BG,SW]],
+ "Vi":[5,["EDM",JU]],
+ "Nasus":[2,[CL,BG]],
+ "Seraphine":[2,["Indie"],"Aggiorna il negozio 4 volte prima del carosello della fase 2"],
+ "Kennen":[1,[TD,BG]],
+ "Lillia":[1,[KD,BG]]
+};
+
+// earlyUnits: formazione tipica fase 2-3 (livello 5-6) prima di chiudere i costi 4-5
+const M=[
+ {id:"jax",n:"Jax Guardia del corpo",type:6,d:"Facile",avg:4.25,t4:54.3,w:14.5,p:.54,tr:[[BG,6],[KD,5],["EDM",2],["Indie",1]],
+  u:[["Jax","bt sh tr"],["Vi","bt st tr"],["Nasus","wa sv cg"],["Seraphine","sh mo vs"],["Leona"],["K'Sante"],["Kennen"],["Lillia"]],
+  early:["Jax","Nasus","Seraphine","K'Sante","Kennen","Lillia"],
+  tip:"Fai i 4 aggiornamenti del negozio prima del carosello della fase 2: servono per sbloccare Seraphine."},
+ {id:"ashe",n:"Ashe Colosso",type:6,d:"Facile",avg:4.16,t4:57.9,w:13.8,p:.26,tr:[[JU,4],[BP,4],[AL,2],[CH,2],[HP,2],[SW,2]],
+  u:[["Ashe","lw db ie"],["Lulu","bb sh aa"],["Annie","ga ga cg"],["Taric","wa ev su"],["Zac"],["Yorick"],["Syndra"],["Ziggs"]],
+  early:["Ashe","Lulu","Annie","Taric","Syndra","Ziggs"],
+  tip:"Ziggs a 2 stelle con 1 oggetto sblocca Kobuko: con Ziggs e Kobuko attivi Hyperpop e fai i 10 lanci per Lulu."},
+ {id:"draven",n:"Draven Illbeats",type:7,d:"Facile",avg:4.17,t4:56.4,w:14.9,p:.18,tr:[[IL,4],[TS,3],[RK,3],[KD,3],[FR,2],[JU,2]],
+  u:[["Draven","db sh ie"],["Kai'Sa","rb lw gr"],["Vayne","gr gs kf"],["Braum","wa sv ga"],["Swain"],["Illaoi"],["Olaf"],["Yuumi"]],
+  early:["Draven","Kai'Sa","Braum","Swain","Illaoi","Olaf"],
+  tip:"Draven porta il mid game. Vayne entra al livello 7 quando è sbloccata."},
+ {id:"viego",n:"Viego Uccisore",type:7,d:"Media",avg:4.05,t4:58.7,w:16.3,p:.27,tr:[[SL,6],[CH,2],[HS,2],["Onda sintetica",1],["Emo",1]],
+  u:[["Viego","hj sf ie"],["Briar","db st tr"],["Yone","lw st tr"],["Amumu","ev ga su"],["Yasuo"],["Garen"],["Camille"],["Kayn"]],
+  early:["Viego","Briar","Amumu","Camille","Kayn"],
+  tip:"La migliore posizione media tra le reroll, ma chiede tanti oggetti su tre carry."},
+ {id:"vayne",n:"Vayne Colosso",type:9,d:"Media",avg:4.22,t4:56,w:14.4,p:.34,tr:[[JU,4],[TS,3],[RK,3],[BP,3],[PK,3],[RE,2],["Tango",1]],
+  u:[["Vayne","lw gr kf"],["Graves","hj sf st"],["Zac","pv ga su"],["Yorick","wa sv ga"],["Twisted Fate"],["Pyke"],["Gnar"],["Taric"],["Olaf"]],
+  early:["Vayne","Graves","Gnar","Taric","Olaf"],
+  tip:"Per Pyke devi chiudere un combattimento con 85 oro."},
+ {id:"taliyah",n:"Taliyah Beach Pop",type:9,d:"Facile",avg:4.2,t4:56,w:14.1,p:.21,tr:[[BP,7],[RE,2],[FR,2],[EN,2],[JU,2],[IL,2]],
+  u:[["Taliyah","jg ra sh"],["Graves","hj st qs"],["Zac","wa ga cg"],["Yuumi","mo vs eb"],["Pyke"],["Syndra"],["Renekton"],["Illaoi"],["Taric"]],
+  early:["Graves","Syndra","Renekton","Illaoi","Taric"],
+  tip:"La comp completa usa un Emblema dei Beach Pop (Spatola + Lacrima)."},
+ {id:"kayle",n:"Kayle Pentakill",type:9,d:"Media",avg:4.25,t4:54.9,w:13,p:.35,tr:[[PK,8],[RK,3],[AL,2],[JU,2],[SW,2]],
+  u:[["Kayle","rb jg vs"],["Locke","hj jg ep"],["Mordekaiser","gr bt en"],["Yorick","wa ga su"],["Viego"],["Swain"],["Karthus"],["Olaf"],["Gnar"]],
+  early:["Viego","Swain","Karthus","Olaf","Gnar"],
+  tip:"La comp completa usa un Emblema dei Pentakill (Spatola + M.C. Spada)."},
+ {id:"sona",n:"Sona Arcanista",type:10,d:"Difficile",avg:4.05,t4:56.7,w:19.2,p:.07,tr:[[AL,2],[BG,2],[FR,2],[CH,2],[MG,2],[JZ,2],["Onda sintetica",1],["Magnate della discografia",1]],
+  u:[["Sona","bb jg ah"],["Mel","sh mo vs"],["Smeech","bt st tr"],["Dr. Mundo","wa sv ga"],["Leona"],["Garen"],["Galio"],["K'Sante"],["Swain"],["Nidalee"]],
+  early:["Leona","Galio","K'Sante","Swain"],
+  tip:"Sconsigliata ora: Sona si sblocca al livello 10 ed è giocata pochissimo (0,07%)."}
+];
+
+const STYLE={6:"Reroll al livello 6",7:"Reroll al livello 7",9:"Sali al livello 9",10:"Arriva al livello 10"};
+const PLAN={
+ 6:[
+  {t:"Fasi 2–3 · Economia iniziale",m:"Livello 4–5 · Obiettivo: 50 oro",d:"Compra le coppie dei tuoi campioni e non aggiornare il negozio fino a 50 oro."},
+  {t:"Fase 3 (3-2 / 3-5) · Reroll al 6",m:"Livello 6 · Oro sopra 50",d:"Resta al livello 6 e rolla solo l'oro sopra 50 cercando i carry a 3 stelle."},
+  {t:"Fase 4+ · Chiusura comp",m:"Livello 7–8 · Carry 3★",d:"Appena chiusi i 3 stelle, sali di livello per inserire gli ultimi tratti."}
+ ],
+ 7:[
+  {t:"Fasi 2–3 · Economia e coppie",m:"Livello 5–6 · Obiettivo: 50 oro",d:"Risparmia fino a 50 oro tenendo solo i campioni della comp."},
+  {t:"Fase 3-5 / 4-1 · Reroll al 7",m:"Livello 7 · Oro sopra 50",d:"Sali al 7 a 3-5 o 4-1, poi rolla mantenendo 50 oro per i costi 3 a 3 stelle."},
+  {t:"Fase 4-5+ · Completamento",m:"Livello 8 · Tratti completi",d:"Sali al livello 8 per attivare tutti i tratti secondari."}
+ ],
+ 9:[
+  {t:"Fasi 2–3 · Fast 8",m:"Livello 5–6 · Poca spesa, 50 oro",d:"Gioca la plancia più forte che trovi senza rollare, accumulando interesse."},
+  {t:"Fase 4-2 · Stabilizzazione",m:"Livello 8 · Scendi a 20–30 oro",d:"Al 4-2 sali all'8 e rolla per trovare i costi 4 a 2 stelle e stabilizzare."},
+  {t:"Fase 5+ · Cap al 9",m:"Livello 9 · Solo con vita alta",d:"Sali al 9 solo se avete buona vita di squadra per chiudere i costi 5."}
+ ],
+ 10:[
+  {t:"Fasi 2–3 · Economia massima",m:"Livello 5–6 · 50+ oro",d:"Massimizza l'oro e usa portatori d'oggetti economici."},
+  {t:"Fase 4-2 · Transizione al 8/9",m:"Livello 8–9 · Difesa vita",d:"Stabilizza con campioni forti provvisori per non perdere troppa vita."},
+  {t:"Fase 5-5+ · Livello 10",m:"Livello 10 · Chiusura Sona",d:"Sali al 10 solo con molta vita di squadra e oro sufficiente per rollare."}
+ ]
+};
+
+const PROBS={
+ "Il carry muore subito":["Mettilo in un angolo dell'ultima fila e cambia lato negli ultimi scontri, guardando chi affrontate.","Se gli Uccisori lo saltano, attiva «Hanno saltatori» sulla plancia per spostarlo al centro protetto.","Come terzo oggetto valuta una difesa: Fine della notte o Argento vivo."],
+ "La prima linea crolla":["Dai 3 oggetti a un solo tank principale, invece di uno a testa.","Porta i tank a 2 stelle prima di cercare campioni da 5.","Chi non usa componenti difensivi li passa all'altro con il cannone di squadra."],
+ "Non facciamo danno":["Controllate il riquadro qui sopra: serve almeno un riduci armatura, un riduci resistenza magica e un anti cura in coppia.","Il carry deve avere 3 oggetti completi entro la fase 5.","Niente componenti fermi in panchina: un oggetto non perfetto oggi vale più di quello ideale tra tre turni."],
+ "Arriviamo senza oro o livello":["Accordatevi al 4-1: chi è più forte risparmia e sale, chi è più debole spende per reggere. La vita è in comune.","Con la vita di squadra bassa spendete tutto: l'oro non salva a partita finita.","Regalate le copie doppie dei campioni che servono all'altro, invece di venderle."],
+ "La compagna perde e io vinco":["Posiziona la plancia per chiudere il tuo scontro in fretta: i sopravvissuti vanno ad aiutarla.","Mandale un'unità da 2 stelle che non usi, per farle reggere il turno.","Guardate la sua plancia insieme prima degli scontri decisivi e cambiate il posizionamento."]
+};
+
+const $=id=>document.getElementById(id);
+let me="jax",her=null,filter="Tutte",prob=Object.keys(PROBS)[0];
+let sel={},side={me:"left",her:"left"},phase={me:"late",her:"late"},threat={me:"none",her:"none"};
+let done={},openAcc={},stepIdx={me:1,her:1},activeTab="me";
+let own={},undoSnap=null;
+
+try{
+ const s=JSON.parse(localStorage.getItem("duo_v5"));
+ if(s){
+  if(M.some(c=>c.id==s.me))me=s.me;
+  if(M.some(c=>c.id==s.her))her=s.her;
+  if(s.side)side=s.side;
+  if(s.phase)phase=s.phase;
+  if(s.threat)threat=s.threat;
+  if(s.done)done=s.done;
+  if(s.openAcc)openAcc=s.openAcc;
+  if(s.stepIdx)stepIdx=s.stepIdx;
+  if(s.activeTab)activeTab=s.activeTab;
+  if(s.own)own=s.own;
+ }
+}catch(e){}
+
+const saveState=()=>{
+ try{localStorage.setItem("duo_v5",JSON.stringify({me,her,side,phase,threat,done,openAcc,stepIdx,activeTab,own}))}catch(e){}
+};
+
+const get=id=>M.find(c=>c.id==id);
+const shared=(a,b)=>a.u.map(x=>x[0]).filter(n=>b.u.some(y=>y[0]==n));
+const items=c=>c.u.flatMap(x=>x[1]?x[1].split(" "):[]);
+const mainComps=c=>c.u[0][1].split(" ").flatMap(k=>IT[k].slice(1));
+const contested=(a,b)=>[...new Set(mainComps(a).filter(x=>mainComps(b).includes(x)))];
+const score=(a,b)=>b.avg+(b.d=="Media"?.12:b.d=="Difficile"?.6:0)+contested(a,b).length*.03+(a.type>=9&&b.type>=9?.15:0);
+const PAIR={jax:"draven",draven:"jax",ashe:"viego",viego:"ashe",vayne:"viego",taliyah:"jax",kayle:"jax",sona:"ashe"};
+const partners=a=>M.filter(c=>c!==a&&!shared(a,c).length).sort((x,y)=>(y.id==PAIR[a.id])-(x.id==PAIR[a.id])||score(a,x)-score(a,y));
+
+const FRONT={
+ jax:["Jax","Vi","Nasus","Leona","K'Sante","Kennen","Lillia"],
+ ashe:["Annie","Taric","Zac","Yorick"],
+ draven:["Braum","Swain","Illaoi","Olaf"],
+ viego:["Viego","Briar","Yone","Amumu","Garen","Camille","Kayn"],
+ vayne:["Zac","Yorick","Graves","Pyke","Taric","Olaf"],
+ taliyah:["Zac","Graves","Pyke","Renekton","Illaoi","Taric"],
+ kayle:["Mordekaiser","Yorick","Viego","Swain","Olaf"],
+ sona:["Dr. Mundo","Smeech","Leona","Garen","Galio","K'Sante","Swain"]
+};
+
+// Coordinate specchiate tenendo conto dello sfalsamento delle righe pari (2 e 4):
+// righe dispari (1,3): 1..7 -> 8-col
+// righe pari (2,4): per via del rientro a destra, l'angolo sinistro è col 1 e l'angolo destro è col 7 (o col 6 se si vuole evitare il bordo)
+function mirrorCol(col,row,isRight){
+ if(!isRight)return col;
+ return 8-col;
+}
+
+const shortN=n=>({'Twisted Fate':'T.Fate','Dr. Mundo':'Mundo'}[n])||(n.length>6?n.slice(0,5)+'.':n);
+function buildBoard(c,who){
+ const isRight=side[who]==="right";
+ const isEarly=phase[who]==="early";
+ const th=threat[who]||"none";
+ const frontSet=new Set(FRONT[c.id]||[]);
+ const hasItems=u=>Boolean(u[1]&&u[1].trim());
+ const mainCarryName=c.u[0][0];
+
+ let pool=isEarly?c.u.filter(u=>c.early.includes(u[0])):c.u.slice();
+ const frontUnits=pool.filter(u=>frontSet.has(u[0])).sort((a,b)=>(hasItems(b)?1:0)-(hasItems(a)?1:0));
+ const backUnits=pool.filter(u=>!frontSet.has(u[0])).sort((a,b)=>(hasItems(b)?1:0)-(hasItems(a)?1:0));
+
+ // Se "hanno tanta magia", allarghiamo la prima linea su tutta la fila 1 per non prendere danni ad area insieme
+ const frontSpots=th==="magic"
+  ?[[1,1],[3,1],[5,1],[7,1],[2,2],[4,2],[6,2],[2,1],[6,1],[4,1]]
+  :[[4,1],[3,1],[5,1],[2,1],[6,1],[3,2],[5,2],[4,2],[1,1],[7,1]];
+
+ // Posizioni retrovia in base alla minaccia avversaria
+ let backCarrySpots=[[1,4],[7,4],[3,4],[5,4],[4,4]];
+ let backOtherSpots=[[2,4],[6,4],[3,3],[5,3],[4,3],[2,3],[6,3]];
+
+ if(th==="jump"){
+  // Saltatori/assassini: carry al centro protetto da tank/esche agli angoli
+  backCarrySpots=[[4,4],[3,4],[5,4],[3,3],[5,3]];
+  backOtherSpots=[[1,4],[7,4],[2,4],[6,4],[4,3],[2,3],[6,3]];
+ }else if(th==="magic"){
+  // Tanta magia AoE: unità distanziate tra fila 4 e fila 3
+  backCarrySpots=[[1,4],[7,4],[4,4],[2,3],[6,3]];
+  backOtherSpots=[[3,4],[5,4],[4,3],[1,3],[7,3],[2,4],[6,4]];
+ }
+
+ const placed=[];
+ const used=new Set();
+ const take=(list)=>{
+  for(const sp of list){
+   const k=sp[0]+","+sp[1];
+   if(!used.has(k)){used.add(k);return sp;}
+  }
+  return null;
+ };
+
+ frontUnits.forEach(u=>{const sp=take(frontSpots);if(sp)placed.push({unit:u,spot:sp});});
+ backUnits.filter(hasItems).forEach(u=>{const sp=take(backCarrySpots);if(sp)placed.push({unit:u,spot:sp});});
+ backUnits.filter(u=>!hasItems(u)).forEach(u=>{const sp=take([...backOtherSpots,...backCarrySpots]);if(sp)placed.push({unit:u,spot:sp});});
+
+ const stepR=PLAN[c.type][isEarly?0:1];
+ const namesR=(isEarly?c.early:c.u.slice(0,4).map(x=>x[0])).slice(0,4).join(", ");
+ const rem=`<p class="reminder"><b>Ora (${isEarly?"fase 2–3":"finale"}):</b> ${stepR.m}. Cerca: ${namesR}.</p>`;
+ const evn=r=>r%2===0?(isRight?-1:1):0;
+ // Disegna tutti i 28 esagoni vuoti sotto
+ let emptyCells="";
+ for(let r=1;r<=4;r++){
+  for(let col=1;col<=7;col++){
+   emptyCells+=`<div class="cell-empty" data-even="${evn(r)}" style="--x:${col};--y:${r}" aria-hidden="true"><i></i></div>`;
+  }
+ }
+
+ const unitButtons=placed.map(({unit:x,spot:[rawCol,row]})=>{
+  const col=mirrorCol(rawCol,row,isRight);
+  const ic=x[1]?x[1].trim().split(" ").length:0;
+  const isMain=x[0]===mainCarryName;
+  const ov=own[who+":"+x[0]];
+  return `<button type="button" class="hex${ov===0?" miss":""}" data-who="${who}" data-unit="${x[0]}" data-even="${evn(row)}" aria-pressed="${sel[who]==x[0]}" style="--k:var(--c${C[x[0]][0]});--x:${col};--y:${row}">
+    <span class="hex-badge-wrap">
+      <i><em>${x[0].slice(0,2)}</em></i>
+      ${ov>=1?`<span class="own-tag">${ov}★</span>`:""}
+      ${isMain?`<span class="star-tag" title="Carry principale">⭐</span>`:""}
+      ${ic?`<span class="item-dots" aria-hidden="true">${"<b></b>".repeat(ic)}</span>`:""}
+    </span>
+    <span class="uname"><span class="l">${x[0]}${C[x[0]][2]?"🔒":""}</span><span class="s">${shortN(x[0])}</span></span>
+  </button>`;
+ }).join("");
+
+ return `
+ <div class="board-controls">
+   <div class="ctrl-row">
+     <div class="ctrl-group" role="group" aria-label="Fase partita">
+       <button type="button" class="pill-btn" data-phase="${who}:early" aria-pressed="${isEarly}">Fase 2–3</button>
+       <button type="button" class="pill-btn" data-phase="${who}:late" aria-pressed="${!isEarly}">Finale (Lv 8+)</button>
+     </div>
+     <div class="ctrl-group" role="group" aria-label="Lato carry">
+       <button type="button" class="pill-btn" data-side="${who}:left" aria-pressed="${!isRight}">Carry a sinistra</button>
+       <button type="button" class="pill-btn" data-side="${who}:right" aria-pressed="${isRight}">Carry a destra</button>
+     </div>
+   </div>
+   <div class="ctrl-row">
+     <span class="threat-label">Chi ci affronta?</span>
+     <div class="ctrl-group" role="group" aria-label="Adatta contro avversari">
+       <button type="button" class="pill-btn" data-threat="${who}:none" aria-pressed="${th==="none"}">Standard</button>
+       <button type="button" class="pill-btn" data-threat="${who}:jump" aria-pressed="${th==="jump"}">Hanno saltatori</button>
+       <button type="button" class="pill-btn" data-threat="${who}:magic" aria-pressed="${th==="magic"}">Hanno tanta magia</button>
+     </div>
+   </div>
+ </div>
+ ${rem}
+ <div class="board-wrap">
+   <div class="zone-legend"><span class="zf">▲ Scontro · file 1-2</span><span class="zb">▼ Protette · file 3-4</span></div>
+   <div class="board-shell">
+     <div class="zone-band zone-front"></div>
+     <div class="zone-band zone-back"></div>
+     <div class="units${isRight?" mir":""}" aria-label="Scacchiera TFT 4x7">${emptyCells}${unitButtons}</div>
+   </div>
+   <p class="board-caption">⭐ Carry principale · I puntini sotto l'icona indicano gli oggetti · Tocca un campione per nome intero, tratti e stelle</p>
+ </div>`;
+}
+
+const f=n=>String(n).replace(".",",");
+function pickBtn(c,on,extra){
+ return `<button type="button" class="pick" data-id="${c.id}" aria-pressed="${on}"><b>${c.n}</b><span class="mini">${c.u.slice(0,5).map(x=>`<i style="--k:var(--c${C[x[0]][0]})">${x[0][0]}</i>`).join("")}</span><span>${c.d} · ${STYLE[c.type]}</span><span>media ${f(c.avg.toFixed(2))} · top 4 ${f(c.t4)}%</span>${extra||""}</button>`;
+}
+
+function card(c,who){
+ const name=sel[who], u=name&&C[name];
+ const locks=c.u.map(x=>x[0]).filter(n=>C[n][2]);
+ const hiddenMobile=activeTab!==who?"1":"0";
+ const activeStep=stepIdx[who]??1;
+
+ return `<article class="card ${who}" data-hidden="${hiddenMobile}">
+   <div class="head">
+     <div class="who">${who=="me"?"Tu":"La tua compagna"}</div>
+     <h3>${c.n}</h3>
+     <p class="muted">${STYLE[c.type]} · ${c.d} · vittorie ${f(c.w)}% · scelta ${f(c.p)}%</p>
+   </div>
+   <div class="tags">${c.tr.map(t=>`<span class="tag"><b>${t[1]}</b>${t[0]}</span>`).join("")}</div>
+   ${buildBoard(c,who)}
+   <div class="info">${u?`<b>${name}</b> · costo ${u[0]} oro<br>${u[1].join(", ")}${u[2]?`<br>🔒 ${u[2]}`:""}`:"Tocca un campione sulla scacchiera per vedere nome intero, tratti e sblocco."}</div>
+   ${u?`<div class="own-row"><span class="threat-label">Ce l'ho:</span>${[[0,"No"],[1,"1★"],[2,"2★"],[3,"3★"]].map(([v,l])=>`<button type="button" class="pill-btn" data-own="${who}:${name}:${v}" aria-pressed="${own[who+":"+name]===v}">${l}</button>`).join("")}</div>`:""}
+   <p class="tip ${c.id=="sona"?"warn":""}">${c.tip}</p>
+   <div>
+     <div class="label">Oggetti, in ordine di carry <span class="muted" style="font-weight:400">(tocca per spuntare)</span></div>
+     ${c.u.filter(x=>x[1]).map((x,uIdx)=>{
+       const accKey=`${who}:${c.id}:${x[0]}`;
+       const isOpen=openAcc[accKey]!==undefined?openAcc[accKey]:(uIdx===0);
+       return `<details data-acc="${accKey}" ${isOpen?"open":""}><summary>${x[0]}</summary>${x[1].split(" ").map((k,idx)=>{
+         const dk=`${who}:${c.id}:${x[0]}:${k}:${idx}`;
+         const chk=Boolean(done[dk]);
+         return `<label class="item ${chk?"done":""}"><input type="checkbox" data-done="${dk}" ${chk?"checked":""}><div><b>${IT[k][0]}</b><div class="rec"><span>${IT[k][1]}</span>+<span>${IT[k][2]}</span></div></div></label>`;
+       }).join("")}</details>`;
+     }).join("")}
+   </div>
+   <div>
+     <div class="label">Piano per fase <span class="muted" style="font-weight:400">(tocca la fase attuale)</span></div>
+     <ol class="steps">${PLAN[c.type].map((s,idx)=>`<li class="${activeStep===idx?"active-step":""}" data-step="${who}:${idx}" style="cursor:pointer"><div><b>${s.t}</b><span class="step-meta">${s.m}</span>${s.d}</div></li>`).join("")}</ol>
+   </div>
+   ${locks.length?`<details data-acc="${who}:${c.id}:locks" ${openAcc[`${who}:${c.id}:locks`]?"open":""}><summary>Sblocchi (${locks.length})</summary><ul>${locks.map(n=>`<li><b>${n}</b>: ${C[n][2]}</li>`).join("")}</ul></details>`:""}
+ </article>`;
+}
+
+function render(){
+ const a=get(me), list=partners(a);
+ if(!list.some(c=>c.id==her))her=list[0].id;
+ const b=get(her);
+
+ $("filters").innerHTML=["Tutte","Facile","Media","Difficile"].map(x=>`<button type="button" data-f="${x}" aria-pressed="${filter==x}">${x}</button>`).join("");
+ $("mine").innerHTML=M.filter(c=>filter=="Tutte"||c.d==filter).map(c=>pickBtn(c,c.id==me)).join("");
+ $("why").textContent=`${list.length} comp non hanno campioni in comune con ${a.n}. La prima è quella consigliata.`;
+ $("partners").innerHTML=list.map((c,i)=>pickBtn(c,c.id==her,`<span>${i==0?"★ Consigliata · ":""}${contested(a,c).length?"contesi: "+contested(a,c).join(", "):"nessun componente conteso"}</span>`)).join("");
+
+ const tabBtns=$("mobileTabs").querySelectorAll("button");
+ tabBtns.forEach(btn=>{
+  const t=btn.dataset.tab;
+  btn.setAttribute("aria-pressed",activeTab===t?"true":"false");
+  btn.textContent=t==="me"?`🟢 Tu (${a.n.split(" ")[0]})`:`🩷 Lei (${b.n.split(" ")[0]})`;
+ });
+
+ $("duo").innerHTML=card(a,"me")+card(b,"her");
+ $("bar").innerHTML=`<span>Tu: <b>${a.n}</b></span><span>Lei: <b>${b.n}</b></span><span class="muted">Plance ↓</span>`;
+
+ const all=[...items(a),...items(b)];
+ const cover=(t,keys)=>{
+  const has=[...new Set(all.filter(k=>keys.includes(k)))];
+  return `<div><b>${t}</b><br>${has.length?"✅ "+has.map(k=>IT[k][0]).join(", "):`<span class="warn">Manca: aggiungete ${keys.map(k=>IT[k][0]).join(" o ")}</span>`}</div>`;
+ };
+ const ct=contested(a,b);
+ const compCounts={};
+ all.flatMap(k=>IT[k].slice(1)).forEach(comp=>{compCounts[comp]=(compCounts[comp]||0)+1;});
+ const topComps=Object.entries(compCounts).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([n,cnt])=>`${cnt}× ${n}`).join(", ");
+
+ $("check").innerHTML=`<div><b>Campioni in comune</b><br>✅ Nessuno</div><div><b>Componenti contesi (primi carry)</b><br>${ct.length?`<span class="warn">${ct.join(", ")}</span><br>Al carosello decidete prima chi li prende.`:"✅ Nessuno"}</div><div><b>Più richiesti al Carosello</b><br>${topComps||"—"}</div>`+cover("Anti cura",["mo","rb","su"])+cover("Riduzione armatura",["lw","ev"])+cover("Riduzione resistenza magica",["vs"]);
+ $("probs").innerHTML=Object.keys(PROBS).map(p=>`<button type="button" data-p="${p}" aria-pressed="${p==prob}">${p}</button>`).join("");
+ $("fix").innerHTML=`<ul>${PROBS[prob].map(s=>`<li>${s}</li>`).join("")}</ul>`;
+ $("undoBtn").hidden=!undoSnap;
+ saveState();
+}
+
+// Ricorda sempre quali <details> sono aperti/chiusi senza perdere lo stato
+document.addEventListener("toggle",e=>{
+ const det=e.target;
+ if(det && det.tagName==="DETAILS" && det.dataset.acc){
+  openAcc[det.dataset.acc]=det.open;
+  saveState();
+ }
+},true);
+
+// Spunta oggetto senza ridisegnare tutto e chiudere le fisarmoniche
+document.addEventListener("change",e=>{
+ const cb=e.target.closest("input[data-done]");
+ if(cb){
+  done[cb.dataset.done]=cb.checked;
+  const lbl=cb.closest(".item");
+  if(lbl)lbl.classList.toggle("done",cb.checked);
+  saveState();
+ }
+});
+
+$("undoBtn").addEventListener("click",()=>{
+ if(!undoSnap)return;
+ ({done,sel,threat,phase,stepIdx,own}=JSON.parse(undoSnap));
+ undoSnap=null;render();
+});
+$("shareBtn").addEventListener("click",()=>{
+ const bx=$("shareBox");bx.hidden=!bx.hidden;
+ $("codeOut").value=me+"-"+her;$("codeMsg").textContent="";
+});
+$("copyCode").addEventListener("click",()=>{
+ const i=$("codeOut");i.value=me+"-"+her;i.select();
+ try{navigator.clipboard.writeText(i.value).then(()=>{$("codeMsg").textContent="Copiato."},()=>{$("codeMsg").textContent="Selezionato: copia a mano."})}catch(e){$("codeMsg").textContent="Selezionato: copia a mano."}
+});
+$("useCode").addEventListener("click",()=>{
+ const [a,b]=$("codeIn").value.trim().toLowerCase().split("-");
+ if(!M.some(c=>c.id==a)||!M.some(c=>c.id==b)){$("codeMsg").textContent="Codice non valido.";return;}
+ me=b;her=a;sel={};own={};
+ $("codeMsg").textContent="Fatto: tu giochi "+get(me).n+".";
+ render();
+});
+$("newGameBtn").addEventListener("click",()=>{
+ undoSnap=JSON.stringify({done,sel,threat,phase,stepIdx,own});
+ done={};
+ own={};
+ sel={};
+ threat={me:"none",her:"none"};
+ phase={me:"late",her:"late"};
+ stepIdx={me:1,her:1};
+ render();
+});
+
+$("bar").addEventListener("click",e=>{e.preventDefault();$("duo").scrollIntoView({behavior:"smooth"})});
+
+document.addEventListener("click",e=>{
+ const stepEl=e.target.closest("[data-step]");
+ if(stepEl){
+  const [w,idx]=stepEl.dataset.step.split(":");
+  stepIdx[w]=Number(idx);
+  render();
+  return;
+ }
+ const t=e.target.closest("button");
+ if(!t)return;
+ const d=t.dataset;
+ if(d.tab){activeTab=d.tab;render();return;}
+ if(d.f)filter=d.f;
+ else if(d.p)prob=d.p;
+ else if(d.side){const [w,val]=d.side.split(":");side[w]=val;}
+ else if(d.phase){const [w,val]=d.phase.split(":");phase[w]=val;stepIdx[w]=val==="early"?0:1;}
+ else if(d.threat){const [w,val]=d.threat.split(":");threat[w]=val;}
+ else if(d.own){const [w,n,v]=d.own.split(":");const k=w+":"+n;if(own[k]===Number(v))delete own[k];else own[k]=Number(v);}
+ else if(d.unit)sel[d.who]=d.unit;
+ else if(d.id){
+  if(t.parentNode.id=="mine"){me=d.id;her=null;sel={};own={};}
+  else{her=d.id;delete sel.her;Object.keys(own).filter(k=>k.startsWith("her:")).forEach(k=>delete own[k]);}
+ }
+ render();
+});
+
+render();
+</script>
