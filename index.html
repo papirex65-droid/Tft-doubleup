@@ -277,6 +277,9 @@ details[open] summary::before{content:"▾ "}
 .share-box label{font-size:.75rem;font-weight:700;flex-basis:100%}
 .share-box input{flex:1;min-width:0;font:inherit;font-size:.85rem;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 @media(max-width:340px){.hex .uname{font-size:.54rem;letter-spacing:-.01em}}
+.hex .uname .l{display:none}.hex .uname .s{display:inline}
+body[data-mode=solo] [data-only=duo]{display:none!important}
+body[data-mode=solo] .duo{grid-template-columns:minmax(0,520px);justify-content:center}
 </style>
 
 <main>
@@ -284,9 +287,10 @@ details[open] summary::before{content:"▾ "}
 <header>
 <div class="top-bar">
   <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="top-btns"><button type="button" class="reset-btn" id="undoBtn" hidden>↶ Annulla</button><button type="button" class="reset-btn" id="shareBtn">🔗 Codice coppia</button><button type="button" class="reset-btn" id="newGameBtn">↻ Nuova partita</button></div>
+  <div class="top-btns"><button type="button" class="reset-btn" id="undoBtn" hidden>↶ Annulla</button><button type="button" class="reset-btn" data-only="duo" id="shareBtn">🔗 Codice coppia</button><button type="button" class="reset-btn" id="newGameBtn">↻ Nuova partita</button></div>
 </div>
 <h1>Duo TFT Set 19</h1>
+<div class="filters" id="modes" style="margin-top:8px"></div>
 <p class="muted">Comp e statistiche da topmeta.gg, patch 19.1c (14 dic 2026). Nota: il posizionamento esagono per esagono non è incluso nei dati esportati, quindi è ricostruito per fase, ruolo, oggetti e minacce avversarie.</p>
 <div class="share-box" id="shareBox" hidden>
  <label for="codeOut">Il tuo codice: mandalo alla compagna</label>
@@ -297,28 +301,29 @@ details[open] summary::before{content:"▾ "}
 </div>
 </header>
 <section>
-<h2>1. Scegli la tua comp</h2>
+<h2 id="h1sec">1. Scegli la tua comp</h2>
+<p class="muted" id="modeNote" style="margin-bottom:10px"></p>
 <div class="filters" id="filters"></div>
 <div class="list" id="mine"></div>
 </section>
-<section>
+<section data-only="duo">
 <h2>2. La comp della tua compagna</h2>
 <p class="muted" id="why" style="margin-bottom:10px"></p>
 <div class="list" id="partners"></div>
 </section>
 <section>
-  <div class="mobile-tabs" id="mobileTabs" role="tablist" aria-label="Scegli plancia da visualizzare">
+  <div class="mobile-tabs" data-only="duo" id="mobileTabs" role="tablist" aria-label="Scegli plancia da visualizzare">
     <button type="button" data-tab="me" aria-pressed="true">🟢 Tu</button>
     <button type="button" data-tab="her" aria-pressed="false">🩷 Lei</button>
   </div>
   <div class="duo" id="duo"></div>
 </section>
 <section>
-<h2>3. Controllo di coppia</h2>
+<h2 id="h3sec">3. Controllo di coppia</h2>
 <div class="check" id="check"></div>
 </section>
 <section>
-<h2>4. Perdete nel finale?</h2>
+<h2 id="h4sec">4. Perdete nel finale?</h2>
 <p class="muted" style="margin-bottom:10px">Tocca quello che succede più spesso. Sono consigli generali di TFT.</p>
 <div class="filters" id="probs"></div>
 <div class="card" id="fix"></div>
@@ -328,7 +333,7 @@ details[open] summary::before{content:"▾ "}
 <a id="bar" href="#duo" aria-live="polite"></a>
 <script>
 const SP="M.C. Spada",AR="Arco ricurvo",BA="Bastone colossale",LA="Lacrima della dea",CO="Cotta di maglia",MA="Mantello di Negatron",CI="Cintura del gigante",GU="Guantoni",PA="Spatola";
-const IT={bb:["Buff blu",LA,LA],jg:["Guanto ingioiellato",GU,BA],ah:["Elmo adattivo",LA,MA],sh:["Lancia di Shojin",LA,SP],mo:["Morellonomicon",CI,BA],vs:["Bastone del Vuoto",AR,LA],bt:["Bramasangue",SP,MA],st:["Pegno di Sterak",SP,CI],tr:["Determinazione titanica",AR,CO],wa:["Armatura di Warmog",CI,CI],sv:["Corazza spirituale",CI,LA],ga:["Lastrapietra del gargoyle",CO,MA],hj:["Mano della giustizia",LA,GU],sf:["Mazzafrusto dell'Assaltatore",CI,GU],ie:["Frammento d'infinito",SP,GU],db:["Lama mortale",SP,SP],lw:["Sussurro fatale",AR,GU],ev:["Velo costante",MA,CI],su:["Mantello del Sole",CO,CI],aa:["Scettro dell'arcangelo",BA,LA],cg:["Corona reale",BA,CO],rb:["Buff rosso",AR,AR],gr:["Furia di Guinsoo",AR,BA],gs:["Uccisore di giganti",AR,SP],kf:["Furia del kraken",AR,MA],qs:["Argento vivo",MA,GU],pv:["Voto del Protettore",CO,LA],en:["Fine della notte",SP,CO],eb:["Emblema dei Beach Pop",PA,LA],ep:["Emblema dei Pentakill",PA,SP],ra:["Copricapo di Rabadon",BA,BA]};
+const IT={bb:["Buff blu",LA,LA],jg:["Guanto ingioiellato",GU,BA],ah:["Elmo adattivo",LA,MA],sh:["Lancia di Shojin",LA,SP],mo:["Morellonomicon",CI,BA],vs:["Bastone del Vuoto",AR,LA],bt:["Bramasangue",SP,MA],st:["Pegno di Sterak",SP,CI],tr:["Determinazione titanica",AR,CO],wa:["Armatura di Warmog",CI,CI],sv:["Corazza spirituale",CI,LA],ga:["Lastrapietra del gargoyle",CO,MA],hj:["Mano della giustizia",LA,GU],sf:["Mazzafrusto dell'Assaltatore",CI,GU],ie:["Frammento d'infinito",SP,GU],db:["Lama mortale",SP,SP],lw:["Sussurro fatale",AR,GU],ev:["Velo costante",MA,CI],su:["Mantello del Sole",CO,CI],aa:["Scettro dell'arcangelo",BA,LA],cg:["Corona reale",BA,CO],rb:["Buff rosso",AR,AR],gr:["Furia di Guinsoo",AR,BA],gs:["Uccisore di giganti",AR,SP],kf:["Furia del kraken",AR,MA],qs:["Argento vivo",MA,GU],pv:["Voto del Protettore",CO,LA],en:["Fine della notte",SP,CO],eb:["Emblema dei Beach Pop",PA,LA],ep:["Emblema dei Pentakill",PA,SP],ra:["Copricapo di Rabadon",BA,BA],nt:["Dente di Nashor",AR,CI],is:["Scintilla ionica",BA,MA],es:["Emblema degli Uccisori",PA,MA],eh:["Emblema Creatore di successi",PA,SP]};
 const AL="Arcanista",CL="Classico",BG="Guardia del corpo",CH="Coreografo",JU="Colosso",FR="Frontman",SL="Uccisore",TS="Colpo strategico",SW="Colpocelere",EN="Bis!",RE="Rinnegato",BP="Beach Pop",HS="Heartsteel",PK="Pentakill",RK="Rock",IS="Ionic Spark",KD="K/DA",TD="True Damage",HP="Hyperpop",IL="Illbeats",JZ="Jazz",MG="Manager";
 
 const C={
@@ -379,7 +384,17 @@ const C={
  "Nasus":[2,[CL,BG]],
  "Seraphine":[2,["Indie"],"Aggiorna il negozio 4 volte prima del carosello della fase 2"],
  "Kennen":[1,[TD,BG]],
- "Lillia":[1,[KD,BG]]
+ "Lillia":[1,[KD,BG]],
+ "Jhin":[4,[CL,EN]],
+ "Vladimir":[5,[CL,AL],"Livello 8 e solo 1 campione nelle 2 file frontali"],
+ "Thresh":[4,[CL,FR]],
+ "Lucian":[2,[JZ,"Creatore di successi",EN]],
+ "Bard":[3,[JZ,SW]],
+ "Evelynn":[3,[KD,RE],"3 campioni K/DA o Rinnegati unici"],
+ "Gragas":[2,[KD,JU]],
+ "Aurora":[4,[IS,RE]],
+ "Ekko":[3,[TD,JU,"Prodigio"]],
+ "Qiyana":[2,[TD,RE]]
 };
 
 // earlyUnits: formazione tipica fase 2-3 (livello 5-6) prima di chiudere i costi 4-5
@@ -418,6 +433,42 @@ const M=[
   tip:"Sconsigliata ora: Sona si sblocca al livello 10 ed è giocata pochissimo (0,07%)."}
 ];
 
+// Modalità Solo: topmeta.gg, patch 19.1c, Platinum+, ultime 24 ore
+const MS=[
+ {id:"s-draven",n:"Draven Illbeats",tier:"S",type:7,d:"Facile",avg:4.08,t4:57.1,w:17.9,p:.15,tr:[[IL,4],[TS,3],[FR,2],[RK,3],[JU,2],[KD,3]],
+  u:[["Draven","sf sh ie"],["Kai'Sa","rb lw gr"],["Braum","sv ga cg"],["Swain","wa sv ga"],["Vayne"],["Illaoi"],["Olaf"],["Yuumi"]],
+  early:["Draven","Kai'Sa","Braum","Swain","Illaoi","Olaf"],
+  tip:"Draven porta il mid game. Vayne entra al livello 7 quando è sbloccata."},
+ {id:"s-ashe",n:"Ashe Colosso",tier:"S",type:6,d:"Facile",avg:4.13,t4:58.9,w:9.1,p:.26,tr:[[JU,4],[AL,2],[CH,2],[HP,2],[BP,3],[SW,2]],
+  u:[["Ashe","lw db ie"],["Lulu","bb sh aa"],["Annie","ga ga cg"],["Syndra"],["Taric"],["Ziggs"],["Vi"],["Yorick"]],
+  early:["Ashe","Lulu","Annie","Taric","Syndra","Ziggs"],
+  tip:"Ziggs a 2 stelle con 1 oggetto sblocca Kobuko: con Ziggs e Kobuko attivi Hyperpop e fai i 10 lanci per Lulu."},
+ {id:"s-jax",n:"Jax Guardia del corpo",tier:"S",type:6,d:"Facile",avg:4.14,t4:55.4,w:21.6,p:.6,tr:[[BG,6],[KD,5],["EDM",2],["Indie",1]],
+  u:[["Jax","bt sh tr"],["Seraphine","sh mo vs"],["Vi","bt st tr"],["Nasus","wa sv cg"],["Leona"],["K'Sante"],["Kennen"],["Lillia"]],
+  early:["Jax","Nasus","Seraphine","K'Sante","Kennen","Lillia"],
+  tip:"Fai i 4 aggiornamenti del negozio prima del carosello della fase 2: servono per sbloccare Seraphine."},
+ {id:"s-kayle",n:"Kayle Colpocelere",tier:"S",type:9,d:"Media",avg:4.19,t4:56.9,w:10,p:.58,tr:[[SW,3],[JZ,3],[AL,2],[FR,2],[RK,3],[JU,2],[PK,3],["R&B",1]],
+  u:[["Kayle","sf gr jg"],["Mel","sh mo vs"],["Smeech","bt st tr"],["Yorick","wa sv ga"],["Locke"],["Bard"],["Swain"],["Galio"],["Olaf"]],
+  early:["Bard","Swain","Galio","Olaf"],
+  tip:"Kayle si sblocca al livello 7 con 4 campioni Pentakill o Colpocelere diversi."},
+ {id:"s-jhin",n:"Jhin Classico",tier:"S",type:9,d:"Facile",avg:4.22,t4:54.9,w:15.1,p:.75,tr:[[CL,4],[JZ,3],[AL,2],["Creatore di successi",2],[BG,2],[FR,2],[EN,2],[HS,1],[SL,2],["R&B",1]],
+  u:[["Jhin","lw ie es"],["Smeech","bt st eh"],["Vladimir","bb ah mo"],["Thresh","sv ga cg"],["Mel"],["Galio"],["K'Sante"],["Lucian"],["Nasus"]],
+  early:["Lucian","Galio","K'Sante","Nasus"],
+  tip:"Vladimir si sblocca al livello 8 con un solo campione nelle due file davanti: tienilo in fondo."},
+ {id:"s-mord",n:"Mordekaiser Pentakill",tier:"A",type:9,d:"Facile",avg:4.28,t4:54.1,w:12.3,p:.2,tr:[[PK,7],[AL,2],[RK,3],[JU,2],[SW,2]],
+  u:[["Mordekaiser","gr bt en"],["Kayle","rb jg vs"],["Yorick","wa sv ga"],["Locke","hj jg en"],["Viego"],["Karthus"],["Gnar"],["Olaf"],["Swain"]],
+  early:["Viego","Swain","Karthus","Olaf","Gnar"],
+  tip:"Mordekaiser si sblocca con 9 livelli stella unici di campioni Pentakill."},
+ {id:"s-qiyana",n:"Qiyana Rinnegato",tier:"A",type:6,d:"Difficile",avg:4.31,t4:53.8,w:12.6,p:.33,tr:[[RE,4],[KD,5],[BG,2],[JU,2],[HS,1],[TD,3]],
+  u:[["Qiyana","hj hj en"],["Evelynn","sf ra nt"],["Graves","hj lw st"],["Gragas","ev is su"],["Aurora"],["Ekko"],["K'Sante"],["Kennen"]],
+  early:["Qiyana","Gragas","Evelynn","Ekko","K'Sante","Kennen"],
+  tip:"Reroll al livello 6, difficile: serve molto oro e fortuna. Evelynn si sblocca con 3 campioni K/DA o Rinnegati unici."},
+ {id:"s-vayne",n:"Vayne Colosso",tier:"A",type:9,d:"Media",avg:4.34,t4:54.5,w:9.3,p:.59,tr:[[JU,4],[TS,3],[RK,3],[BP,3],[PK,3],[RE,2],["Tango",1]],
+  u:[["Vayne","lw gr kf"],["Graves","hj sf st"],["Pyke","hj st en"],["Zac","wa sv ga"],["Twisted Fate"],["Yorick"],["Gnar"],["Olaf"],["Taric"]],
+  early:["Vayne","Graves","Gnar","Taric","Olaf"],
+  tip:"Per Pyke devi chiudere un combattimento con 85 oro."}
+];
+
 const STYLE={6:"Reroll al livello 6",7:"Reroll al livello 7",9:"Sali al livello 9",10:"Arriva al livello 10"};
 const PLAN={
  6:[
@@ -450,11 +501,18 @@ const PROBS={
  "La compagna perde e io vinco":["Posiziona la plancia per chiudere il tuo scontro in fretta: i sopravvissuti vanno ad aiutarla.","Mandale un'unità da 2 stelle che non usi, per farle reggere il turno.","Guardate la sua plancia insieme prima degli scontri decisivi e cambiate il posizionamento."]
 };
 
+const PROBS_S={
+ "Il carry muore subito":PROBS["Il carry muore subito"],
+ "La prima linea crolla":["Dai 3 oggetti a un solo tank principale, invece di uno a testa.","Porta i tank a 2 stelle prima di cercare campioni da 5.","Controlla chi ti affronta: contro tanta magia servono oggetti con resistenza magica."],
+ "Non faccio abbastanza danno":["Controlla il riquadro «Controllo della comp»: serve un riduci armatura, un riduci resistenza magica e un anti cura.","Il carry deve avere 3 oggetti completi entro la fase 5.","Niente componenti fermi in panchina: un oggetto non perfetto oggi vale più di quello ideale tra tre turni."],
+ "Arrivo senza oro o livello":["Fino al 3-2 non spendere: arriva a 50 oro prima di rollare.","Sali di livello al momento indicato dal piano per fase e rolla solo l'oro sopra 30–50.","Se la vita è bassa, spendi tutto: l'oro non serve a partita finita."]
+};
 const $=id=>document.getElementById(id);
 let me="jax",her=null,filter="Tutte",prob=Object.keys(PROBS)[0];
 let sel={},side={me:"left",her:"left"},phase={me:"late",her:"late"},threat={me:"none",her:"none"};
 let done={},openAcc={},stepIdx={me:1,her:1},activeTab="me";
 let own={},undoSnap=null;
+let mode="duo",meS="s-draven";
 
 try{
  const s=JSON.parse(localStorage.getItem("duo_v5"));
@@ -469,14 +527,17 @@ try{
   if(s.stepIdx)stepIdx=s.stepIdx;
   if(s.activeTab)activeTab=s.activeTab;
   if(s.own)own=s.own;
+  if(s.mode==='solo'||s.mode==='duo')mode=s.mode;
+  if(MS.some(c=>c.id==s.meS))meS=s.meS;
  }
 }catch(e){}
 
 const saveState=()=>{
- try{localStorage.setItem("duo_v5",JSON.stringify({me,her,side,phase,threat,done,openAcc,stepIdx,activeTab,own}))}catch(e){}
+ try{localStorage.setItem("duo_v5",JSON.stringify({me,her,side,phase,threat,done,openAcc,stepIdx,activeTab,own,mode,meS}))}catch(e){}
 };
 
-const get=id=>M.find(c=>c.id==id);
+const get=id=>[...M,...MS].find(c=>c.id==id);
+const probs=()=>mode=='solo'?PROBS_S:PROBS;
 const shared=(a,b)=>a.u.map(x=>x[0]).filter(n=>b.u.some(y=>y[0]==n));
 const items=c=>c.u.flatMap(x=>x[1]?x[1].split(" "):[]);
 const mainComps=c=>c.u[0][1].split(" ").flatMap(k=>IT[k].slice(1));
@@ -493,6 +554,14 @@ const FRONT={
  vayne:["Zac","Yorick","Graves","Pyke","Taric","Olaf"],
  taliyah:["Zac","Graves","Pyke","Renekton","Illaoi","Taric"],
  kayle:["Mordekaiser","Yorick","Viego","Swain","Olaf"],
+ "s-draven":["Braum","Swain","Illaoi","Olaf"],
+ "s-ashe":["Annie","Taric","Yorick","Vi"],
+ "s-jax":["Jax","Vi","Nasus","Leona","K'Sante","Kennen","Lillia"],
+ "s-kayle":["Yorick","Swain","Galio","Olaf","Locke"],
+ "s-jhin":["Thresh","Nasus","K'Sante","Galio"],
+ "s-mord":["Mordekaiser","Yorick","Swain","Olaf","Viego"],
+ "s-qiyana":["Gragas","K'Sante","Kennen","Ekko"],
+ "s-vayne":["Zac","Yorick","Graves","Pyke","Taric","Olaf"],
  sona:["Dr. Mundo","Smeech","Leona","Garen","Galio","K'Sante","Swain"]
 };
 
@@ -619,7 +688,7 @@ function pickBtn(c,on,extra){
 function card(c,who){
  const name=sel[who], u=name&&C[name];
  const locks=c.u.map(x=>x[0]).filter(n=>C[n][2]);
- const hiddenMobile=activeTab!==who?"1":"0";
+ const hiddenMobile=(mode==="solo"||activeTab===who)?"0":"1";
  const activeStep=stepIdx[who]??1;
 
  return `<article class="card ${who}" data-hidden="${hiddenMobile}">
@@ -653,7 +722,40 @@ function card(c,who){
  </article>`;
 }
 
+function setTitles(){
+ const solo=mode==="solo";
+ $("modes").innerHTML=[["duo","Double Up"],["solo","Solo classificata"]].map(([k,l])=>`<button type="button" data-mode="${k}" aria-pressed="${mode==k}">${l}</button>`).join("");
+ document.body.dataset.mode=mode;
+ $("h1sec").textContent=solo?"1. Scegli la comp":"1. Scegli la tua comp";
+ $("h3sec").textContent=solo?"2. Controllo della comp":"3. Controllo di coppia";
+ $("h4sec").textContent=solo?"3. Perdi nel finale?":"4. Perdete nel finale?";
+ $("modeNote").textContent=solo?"Comp e statistiche Platinum+ di topmeta.gg (patch 19.1c, ultime 24 ore) per la partita normale a 8 giocatori. Topmeta non ha un filtro dedicato alla classificata.":"";
+}
+function renderProbs(){
+ const P=probs();
+ if(!P[prob])prob=Object.keys(P)[0];
+ $("probs").innerHTML=Object.keys(P).map(p=>`<button type="button" data-p="${p}" aria-pressed="${p==prob}">${p}</button>`).join("");
+ $("fix").innerHTML=`<ul>${P[prob].map(s=>`<li>${s}</li>`).join("")}</ul>`;
+}
+function renderSolo(){
+ const a=get(meS);
+ $("filters").innerHTML=["Tutte","Facile","Media","Difficile"].map(x=>`<button type="button" data-f="${x}" aria-pressed="${filter==x}">${x}</button>`).join("");
+ $("mine").innerHTML=MS.filter(c=>filter=="Tutte"||c.d==filter).map(c=>pickBtn(c,c.id==meS,`<span>Tier ${c.tier} · scelta ${f(c.p)}%</span>`)).join("");
+ $("duo").innerHTML=card(a,"me");
+ $("bar").innerHTML=`<span>Solo: <b>${a.n}</b></span><span class="muted">Plancia ↓</span>`;
+ const all=items(a);
+ const cover=(t,keys)=>{
+  const has=[...new Set(all.filter(k=>keys.includes(k)))];
+  return `<div><b>${t}</b><br>${has.length?"✅ "+has.map(k=>IT[k][0]).join(", "):`<span class="warn">Manca: aggiungi ${keys.map(k=>IT[k][0]).join(" o ")}</span>`}</div>`;
+ };
+ $("check").innerHTML=cover("Anti cura",["mo","rb","su"])+cover("Riduzione armatura",["lw","ev"])+cover("Riduzione resistenza magica",["vs"]);
+ renderProbs();
+ $("undoBtn").hidden=!undoSnap;
+ saveState();
+}
 function render(){
+ setTitles();
+ if(mode==="solo"){renderSolo();return;}
  const a=get(me), list=partners(a);
  if(!list.some(c=>c.id==her))her=list[0].id;
  const b=get(her);
@@ -684,8 +786,7 @@ function render(){
  const topComps=Object.entries(compCounts).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([n,cnt])=>`${cnt}× ${n}`).join(", ");
 
  $("check").innerHTML=`<div><b>Campioni in comune</b><br>✅ Nessuno</div><div><b>Componenti contesi (primi carry)</b><br>${ct.length?`<span class="warn">${ct.join(", ")}</span><br>Al carosello decidete prima chi li prende.`:"✅ Nessuno"}</div><div><b>Più richiesti al Carosello</b><br>${topComps||"—"}</div>`+cover("Anti cura",["mo","rb","su"])+cover("Riduzione armatura",["lw","ev"])+cover("Riduzione resistenza magica",["vs"]);
- $("probs").innerHTML=Object.keys(PROBS).map(p=>`<button type="button" data-p="${p}" aria-pressed="${p==prob}">${p}</button>`).join("");
- $("fix").innerHTML=`<ul>${PROBS[prob].map(s=>`<li>${s}</li>`).join("")}</ul>`;
+ renderProbs();
  $("undoBtn").hidden=!undoSnap;
  saveState();
 }
@@ -755,6 +856,7 @@ document.addEventListener("click",e=>{
  if(!t)return;
  const d=t.dataset;
  if(d.tab){activeTab=d.tab;render();return;}
+ if(d.mode){mode=d.mode;sel={};render();return;}
  if(d.f)filter=d.f;
  else if(d.p)prob=d.p;
  else if(d.side){const [w,val]=d.side.split(":");side[w]=val;}
@@ -763,7 +865,7 @@ document.addEventListener("click",e=>{
  else if(d.own){const [w,n,v]=d.own.split(":");const k=w+":"+n;if(own[k]===Number(v))delete own[k];else own[k]=Number(v);}
  else if(d.unit)sel[d.who]=d.unit;
  else if(d.id){
-  if(t.parentNode.id=="mine"){me=d.id;her=null;sel={};own={};}
+  if(t.parentNode.id=="mine"){if(mode==="solo")meS=d.id;else{me=d.id;her=null;}sel={};own={};}
   else{her=d.id;delete sel.her;Object.keys(own).filter(k=>k.startsWith("her:")).forEach(k=>delete own[k]);}
  }
  render();
