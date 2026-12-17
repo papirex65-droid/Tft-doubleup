@@ -159,7 +159,7 @@ button:focus-visible,summary:focus-visible,#bar:focus-visible{outline:2px solid 
   flex-direction:column;
   align-items:center;
   justify-content:flex-start;
-  padding-top:2px;
+  padding-top:11px;
   pointer-events:none;
 }
 .cell-empty[data-even="1"]{transform:translateX(14%)}
@@ -184,7 +184,7 @@ button:focus-visible,summary:focus-visible,#bar:focus-visible{outline:2px solid 
 .hex{
   position:relative;
   z-index:2;
-  width:100%;min-width:0;border:0;background:none;padding:2px 0 3px;
+  width:100%;min-width:0;border:0;background:none;padding:11px 0 3px;
   display:flex;flex-direction:column;align-items:center;gap:2px;
   font-size:.66rem;line-height:1.15;text-align:center;
   grid-column:var(--x);grid-row:var(--y);
@@ -279,6 +279,7 @@ details[open] summary::before{content:"▾ "}
 .hex .uname .l{white-space:nowrap}
 .hex .uname[data-edge="0"]{width:170%;margin:4px -35% 0}
 .hex .uname[data-low="1"]{margin-top:16px}
+.star3{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:3;font-size:.62rem;letter-spacing:-.06em;line-height:1;color:#ffb800;text-shadow:0 0 2px rgba(0,0,0,.55);white-space:nowrap;pointer-events:none}
 .legend{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;font-size:.78rem;font-weight:600;border-radius:99px;background:var(--panel);border:1px solid var(--line)}
 .chip i{width:9px;height:9px;border-radius:50%;background:var(--k);flex:none}
@@ -596,6 +597,22 @@ function mirrorCol(col,row,isRight){
 }
 
 const shortN=n=>({'Twisted Fate':'T.Fate','Dr. Mundo':'Mundo'}[n])||(n.length>6?n.slice(0,5)+'.':n);
+const targetStars=(c,x)=>{
+ const cost=C[x[0]][0],hi=Boolean(x[1]&&x[1].trim()),main=x[0]===c.u[0][0];
+ if(c.type<=7)return cost<=3?(hi||main?3:2):cost==4?(hi||main?2:1):1;
+ return cost<=2?(hi||main?3:2):cost==3?2:cost==4?(hi||main?2:1):1;
+};
+function unitInfo(c,who){
+ const name=sel[who];
+ if(!name||!C[name])return `<div class="info">Tocca un campione sulla plancia per vedere i suoi tratti.</div>`;
+ const u=C[name],x=c.u.find(y=>y[0]===name)||[name],ts=targetStars(c,x);
+ const trs=u[1].map(t=>{const hit=c.tr.find(y=>y[0]===t);return `<span class="tag"><b>${hit?hit[1]:"–"}</b>${t}${hit?"":" · non attivo qui"}</span>`}).join("");
+ const its=x[1]?x[1].split(" ").map(k=>IT[k][0]).join(", "):"";
+ return `<div class="info"><b>${name}</b> · costo ${u[0]} oro · obiettivo ${ts}★ <span class="muted">(stima)</span>
+  <div class="tags" style="margin-top:6px">${trs}</div>
+  ${its?`<div style="margin-top:6px">Oggetti: ${its}</div>`:""}${u[2]?`<div style="margin-top:6px">🔒 ${u[2]}</div>`:""}</div>
+  <div class="own-row"><span class="threat-label">Ce l'ho:</span>${[[0,"No"],[1,"1★"],[2,"2★"],[3,"3★"]].map(([v,l])=>`<button type="button" class="pill-btn" data-own="${who}:${name}:${v}" aria-pressed="${own[who+":"+name]===v}">${l}</button>`).join("")}</div>`;
+}
 function buildBoard(c,who){
  const isRight=side[who]==="right";
  const isEarly=phase[who]==="early";
@@ -659,6 +676,7 @@ function buildBoard(c,who){
   const isMain=x[0]===mainCarryName;
   const ov=own[who+":"+x[0]];
   return `<button type="button" class="hex${ov===0?" miss":""}" data-who="${who}" data-unit="${x[0]}" data-even="${evn(row)}" aria-pressed="${sel[who]==x[0]}" style="--k:var(--c${C[x[0]][0]});--x:${col};--y:${row}">
+    ${targetStars(c,x)===3?`<span class="star3" title="Da portare a 3 stelle">★★★</span>`:""}
     <span class="hex-badge-wrap">
       <i><em>${x[0].slice(0,2)}</em></i>
       ${ov>=1?`<span class="own-tag">${ov}★</span>`:""}
@@ -698,8 +716,9 @@ function buildBoard(c,who){
      <div class="zone-band zone-back"></div>
      <div class="units${isRight?" mir":""}" aria-label="Scacchiera TFT 4x7">${emptyCells}${unitButtons}</div>
    </div>
-   <div class="legend">${placed.slice().sort((a,b)=>(b.unit[0]===mainCarryName)-(a.unit[0]===mainCarryName)||hasItems(b.unit)-hasItems(a.unit)).map(({unit:x})=>`<button type="button" class="chip" data-who="${who}" data-unit="${x[0]}" aria-pressed="${sel[who]==x[0]}" style="--k:var(--c${C[x[0]][0]})"><i></i>${x[0]}</button>`).join("")}</div>
-   <p class="board-caption">⭐ Carry principale · I puntini sotto l'icona indicano gli oggetti · Tocca un campione per nome intero, tratti e stelle</p>
+   ${unitInfo(c,who)}
+   <div class="legend">${placed.slice().sort((a,b)=>(b.unit[0]===mainCarryName)-(a.unit[0]===mainCarryName)||hasItems(b.unit)-hasItems(a.unit)).map(({unit:x})=>`<button type="button" class="chip" data-who="${who}" data-unit="${x[0]}" aria-pressed="${sel[who]==x[0]}" style="--k:var(--c${C[x[0]][0]})"><i></i>${x[0]}${targetStars(c,x)===3?" ★★★":""}</button>`).join("")}</div>
+   <p class="board-caption">⭐ Carry principale · I puntini sotto l'icona indicano gli oggetti · ★★★ sopra il campione = da portare a 3 stelle (stima in base a costo, ruolo e oggetti) · Tocca un campione per i suoi tratti</p>
  </div>`;
 }
 
@@ -722,8 +741,6 @@ function card(c,who){
    </div>
    <div class="tags">${c.tr.map(t=>`<span class="tag"><b>${t[1]}</b>${t[0]}</span>`).join("")}</div>
    ${buildBoard(c,who)}
-   <div class="info">${u?`<b>${name}</b> · costo ${u[0]} oro<br>${u[1].join(", ")}${u[2]?`<br>🔒 ${u[2]}`:""}`:"Tocca un campione sulla scacchiera per vedere nome intero, tratti e sblocco."}</div>
-   ${u?`<div class="own-row"><span class="threat-label">Ce l'ho:</span>${[[0,"No"],[1,"1★"],[2,"2★"],[3,"3★"]].map(([v,l])=>`<button type="button" class="pill-btn" data-own="${who}:${name}:${v}" aria-pressed="${own[who+":"+name]===v}">${l}</button>`).join("")}</div>`:""}
    <p class="tip ${c.id=="sona"?"warn":""}">${c.tip}</p>
    <div>
      <div class="label">Oggetti, in ordine di carry <span class="muted" style="font-weight:400">(tocca per spuntare)</span></div>
