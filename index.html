@@ -277,7 +277,7 @@ details[open] summary::before{content:"▾ "}
 .share-box input{flex:1;min-width:0;font:inherit;font-size:.85rem;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .hex .uname{display:block;font-size:10.5px;font-weight:700;line-height:1.1;white-space:normal;max-width:none;overflow:visible;text-overflow:clip;width:calc(100% + 10px);margin:4px -5px 0;text-align:center;letter-spacing:-.01em}
 .hex .uname .l{white-space:nowrap}
-.hex .uname[data-edge="0"]{width:190%;margin:4px -45% 0}
+.hex .uname[data-edge="0"]{width:170%;margin:4px -35% 0}
 .hex .uname[data-low="1"]{margin-top:16px}
 .legend{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;font-size:.78rem;font-weight:600;border-radius:99px;background:var(--panel);border:1px solid var(--line)}
@@ -303,7 +303,7 @@ body[data-mode=solo] .duo{grid-template-columns:minmax(0,520px);justify-content:
 <h1>Duo TFT Set 19</h1>
 <div class="filters" id="modes" style="margin-top:8px"></div>
 <div class="search"><label for="q">Cerca un campione</label><input id="q" type="search" placeholder="Scrivi un campione, es. Olaf" autocomplete="off" autocapitalize="off" spellcheck="false"><div id="qres" aria-live="polite"></div></div>
-<p class="muted">Comp e statistiche da topmeta.gg, patch 19.1c (14 dic 2026). Nota: il posizionamento esagono per esagono non è incluso nei dati esportati, quindi è ricostruito per fase, ruolo, oggetti e minacce avversarie.</p>
+<p class="muted">Comp e statistiche da topmeta.gg, patch 19.2 (17 dic 2026). Nota: il posizionamento esagono per esagono non è incluso nei dati esportati, quindi è ricostruito per fase, ruolo, oggetti e minacce avversarie.</p>
 <div class="share-box" id="shareBox" hidden>
  <label for="codeOut">Il tuo codice: mandalo alla compagna</label>
  <input id="codeOut" readonly><button type="button" class="reset-btn" id="copyCode">Copia</button>
@@ -345,7 +345,7 @@ body[data-mode=solo] .duo{grid-template-columns:minmax(0,520px);justify-content:
 <a id="bar" href="#duo" aria-live="polite"></a>
 <script>
 const SP="M.C. Spada",AR="Arco ricurvo",BA="Bastone colossale",LA="Lacrima della dea",CO="Cotta di maglia",MA="Mantello di Negatron",CI="Cintura del gigante",GU="Guantoni",PA="Spatola";
-const IT={bb:["Buff blu",LA,LA],jg:["Guanto ingioiellato",GU,BA],ah:["Elmo adattivo",LA,MA],sh:["Lancia di Shojin",LA,SP],mo:["Morellonomicon",CI,BA],vs:["Bastone del Vuoto",AR,LA],bt:["Bramasangue",SP,MA],st:["Pegno di Sterak",SP,CI],tr:["Determinazione titanica",AR,CO],wa:["Armatura di Warmog",CI,CI],sv:["Corazza spirituale",CI,LA],ga:["Lastrapietra del gargoyle",CO,MA],hj:["Mano della giustizia",LA,GU],sf:["Mazzafrusto dell'Assaltatore",CI,GU],ie:["Frammento d'infinito",SP,GU],db:["Lama mortale",SP,SP],lw:["Sussurro fatale",AR,GU],ev:["Velo costante",MA,CI],su:["Mantello del Sole",CO,CI],aa:["Scettro dell'arcangelo",BA,LA],cg:["Corona reale",BA,CO],rb:["Buff rosso",AR,AR],gr:["Furia di Guinsoo",AR,BA],gs:["Uccisore di giganti",AR,SP],kf:["Furia del kraken",AR,MA],qs:["Argento vivo",MA,GU],pv:["Voto del Protettore",CO,LA],en:["Fine della notte",SP,CO],eb:["Emblema dei Beach Pop",PA,LA],ep:["Emblema dei Pentakill",PA,SP],ra:["Copricapo di Rabadon",BA,BA],nt:["Dente di Nashor",AR,CI],is:["Scintilla ionica",BA,MA],es:["Emblema degli Uccisori",PA,MA],eh:["Emblema Creatore di successi",PA,SP]};
+const IT={bb:["Buff blu",LA,LA],jg:["Guanto ingioiellato",GU,BA],ah:["Elmo adattivo",LA,MA],sh:["Lancia di Shojin",LA,SP],mo:["Morellonomicon",CI,BA],vs:["Bastone del Vuoto",AR,LA],bt:["Bramasangue",SP,MA],st:["Pegno di Sterak",SP,CI],tr:["Determinazione titanica",AR,CO],wa:["Armatura di Warmog",CI,CI],sv:["Corazza spirituale",CI,LA],ga:["Lastrapietra del gargoyle",CO,MA],hj:["Mano della giustizia",LA,GU],sf:["Mazzafrusto dell'Assaltatore",CI,GU],ie:["Frammento d'infinito",SP,GU],db:["Lama mortale",SP,SP],lw:["Sussurro fatale",AR,GU],ev:["Velo costante",MA,CI],su:["Mantello del Sole",CO,CI],aa:["Scettro dell'arcangelo",BA,LA],cg:["Corona reale",BA,CO],rb:["Buff rosso",AR,AR],gr:["Furia di Guinsoo",AR,BA],gs:["Uccisore di giganti",AR,SP],kf:["Furia del kraken",AR,MA],qs:["Argento vivo",MA,GU],pv:["Voto del Protettore",CO,LA],en:["Fine della notte",SP,CO],eb:["Emblema dei Beach Pop",PA,LA],ep:["Emblema dei Pentakill",PA,SP],ra:["Copricapo di Rabadon",BA,BA],nt:["Dente di Nashor",AR,CI],is:["Scintilla ionica",BA,MA],es:["Emblema degli Uccisori",PA,MA],eh:["Emblema Creatore di successi",PA,SP],hg:["Lama a pistola Hextech",SP,BA],ib:["Emblema degli Illbeats",PA,CI],sk:["Steadfast Heart",CO,GU],sc:["Scroll of Heavenly Prayer (oggetto Gu Feng)","ricetta non nota"]};
 const AL="Arcanista",CL="Classico",BG="Guardia del corpo",CH="Coreografo",JU="Colosso",FR="Frontman",SL="Uccisore",TS="Colpo strategico",SW="Colpocelere",EN="Bis!",RE="Rinnegato",BP="Beach Pop",HS="Heartsteel",PK="Pentakill",RK="Rock",IS="Ionic Spark",KD="K/DA",TD="True Damage",HP="Hyperpop",IL="Illbeats",JZ="Jazz",MG="Manager";
 
 const C={
@@ -406,79 +406,89 @@ const C={
  "Gragas":[2,[KD,JU]],
  "Aurora":[4,[IS,RE]],
  "Ekko":[3,[TD,JU,"Prodigio"]],
- "Qiyana":[2,[TD,RE]]
+ "Qiyana":[2,[TD,RE]],
+ "Senna":[3,[TD,"Creatore di successi"]],
+ "Akali":[5,[TD,"Stile libero"],"Ottieni 320 Grana True Damage senza Akali K/DA sbloccata"],
+ "Xayah":[4,["Gu Feng","Creatore di successi"]],
+ "Katarina":[1,[CL,SL]],
+ "Janna":[5,["Gu Feng","Prodigio"],"Ottieni 25 interessi mentre schieri Xayah"],
+ "Lee Sin":[5,["Gu Feng"],"Infliggi 40 danni ai giocatori mentre schieri Xayah"],
+ "Wukong":[4,["Gu Feng"],"Gli alleati infliggono 25000 danni quando schierano Xayah"],
+ "Miss Fortune":[5,["8-bit","Creatore di successi"]],
+ "Alune":[4,[HS,MG,"Prodigio"],"Livello 7 e 4 campioni Heartsteel o Prodigio unici"],
+ "Rell":[5,["R&B"]]
 };
 
 // earlyUnits: formazione tipica fase 2-3 (livello 5-6) prima di chiudere i costi 4-5
 const M=[
- {id:"jax",n:"Jax Guardia del corpo",type:6,d:"Facile",avg:4.25,t4:54.3,w:14.5,p:.54,tr:[[BG,6],[KD,5],["EDM",2],["Indie",1]],
+ {id:"dtdraven",n:"Double Trouble Draven Colpo strategico",type:7,d:"Media",avg:3.66,t4:65.7,w:41,p:.01,tr:[[TS,4],["Tango",1],["Emo",1],[KD,3]],
+  u:[["Draven","sf sh ie"],["Kai'Sa","lw gr hg"],["Amumu","sv ga cg"],["Twisted Fate"],["Vayne"]],
+  early:["Draven","Kai'Sa","Amumu"],
+  tip:"Media migliore della lista, ma la comp è giocatissima da pochi (0,01%): i dati sono pochi, quindi fidati con cautela."},
+ {id:"sona",n:"Sona Arcanista",type:9,d:"Facile",avg:4.10,t4:56.1,w:32.7,p:.08,tr:[[AL,2],[BG,2],[FR,2],[CH,2],[MG,2],[JZ,2],["Onda sintetica",1],["Magnate della discografia",1],[HS,1],["R&B",1]],
+  u:[["Sona","bb ah aa"],["Smeech","bt st tr"],["Dr. Mundo","wa sv ga"],["Leona","wa sk cg"],["Mel"],["Garen"],["Galio"],["K'Sante"],["Swain"],["Nidalee"]],
+  early:["Leona","Galio","K'Sante","Swain"],
+  tip:"Attenzione: Sona si sblocca al livello 10 ed è giocata pochissimo (0,08%)."},
+ {id:"viego",n:"Viego Uccisore",type:7,d:"Media",avg:4.14,t4:57.7,w:29.5,p:.26,tr:[[SL,6],["Onda sintetica",1],["Emo",1],[CH,2],[HS,1]],
+  u:[["Viego","hj sf ie"],["Briar","db st tr"],["Yone","lw st tr"],["Amumu","ev ga su"],["Yasuo"],["Garen"],["Camille"],["Katarina"]],
+  early:["Viego","Briar","Amumu","Camille","Katarina"],
+  tip:"Chiede tanti oggetti su tre carry: Viego, Briar e Yone."},
+ {id:"draven",n:"Draven Illbeats",type:7,d:"Facile",avg:4.17,t4:56.1,w:30.1,p:.39,tr:[[IL,5],[TS,3],[FR,2],[RK,3],[JU,2],[KD,3]],
+  u:[["Draven","sf sh ie"],["Kai'Sa","lw gr ib"],["Vayne","gr gs kf"],["Braum","pv ga cg"],["Swain"],["Illaoi"],["Olaf"],["Yuumi"]],
+  early:["Draven","Kai'Sa","Braum","Swain","Illaoi","Olaf"],
+  tip:"Draven porta il mid game. Vayne entra al livello 7 quando è sbloccata. Kai'Sa usa l'Emblema degli Illbeats."},
+ {id:"jax",n:"Jax Guardia del corpo",type:6,d:"Facile",avg:4.24,t4:54.1,w:27.4,p:.56,tr:[[BG,6],["EDM",2],["Indie",1],[KD,5],[HS,1]],
   u:[["Jax","bt sh tr"],["Vi","bt st tr"],["Nasus","wa sv cg"],["Seraphine","sh mo vs"],["Leona"],["K'Sante"],["Kennen"],["Lillia"]],
   early:["Jax","Nasus","Seraphine","K'Sante","Kennen","Lillia"],
   tip:"Fai i 4 aggiornamenti del negozio prima del carosello della fase 2: servono per sbloccare Seraphine."},
- {id:"ashe",n:"Ashe Colosso",type:6,d:"Facile",avg:4.16,t4:57.9,w:13.8,p:.26,tr:[[JU,4],[BP,4],[AL,2],[CH,2],[HP,2],[SW,2]],
-  u:[["Ashe","lw db ie"],["Lulu","bb sh aa"],["Annie","ga ga cg"],["Taric","wa ev su"],["Zac"],["Yorick"],["Syndra"],["Ziggs"]],
+ {id:"qiyana",n:"Qiyana Rinnegato",type:6,d:"Facile",avg:4.27,t4:55.2,w:27.6,p:.37,tr:[[RE,4],[KD,5],[BG,2],[JU,2],[HS,1],[TD,3]],
+  u:[["Qiyana","hj hj en"],["Graves","bt st tr"],["Evelynn","sf ra nt"],["Gragas","sv ga cg"],["Aurora"],["Ekko"],["K'Sante"],["Kennen"]],
+  early:["Qiyana","Gragas","Ekko","K'Sante","Kennen"],
+  tip:"Reroll al livello 6. Evelynn si sblocca con 3 campioni K/DA o Rinnegati unici."},
+ {id:"ashe",n:"Ashe Colosso",type:6,d:"Facile",avg:4.28,t4:55,w:25.7,p:.34,tr:[[JU,4],[AL,2],[CH,2],[HP,2],[BP,3],[SW,2]],
+  u:[["Ashe","lw db ie"],["Lulu","bb sh aa"],["Annie","ga ga cg"],["Yorick"],["Syndra"],["Ziggs"],["Taric"],["Vi"]],
   early:["Ashe","Lulu","Annie","Taric","Syndra","Ziggs"],
   tip:"Ziggs a 2 stelle con 1 oggetto sblocca Kobuko: con Ziggs e Kobuko attivi Hyperpop e fai i 10 lanci per Lulu."},
- {id:"draven",n:"Draven Illbeats",type:7,d:"Facile",avg:4.17,t4:56.4,w:14.9,p:.18,tr:[[IL,4],[TS,3],[RK,3],[KD,3],[FR,2],[JU,2]],
-  u:[["Draven","db sh ie"],["Kai'Sa","rb lw gr"],["Vayne","gr gs kf"],["Braum","wa sv ga"],["Swain"],["Illaoi"],["Olaf"],["Yuumi"]],
-  early:["Draven","Kai'Sa","Braum","Swain","Illaoi","Olaf"],
-  tip:"Draven porta il mid game. Vayne entra al livello 7 quando è sbloccata."},
- {id:"viego",n:"Viego Uccisore",type:7,d:"Media",avg:4.05,t4:58.7,w:16.3,p:.27,tr:[[SL,6],[CH,2],[HS,2],["Onda sintetica",1],["Emo",1]],
-  u:[["Viego","hj sf ie"],["Briar","db st tr"],["Yone","lw st tr"],["Amumu","ev ga su"],["Yasuo"],["Garen"],["Camille"],["Kayn"]],
-  early:["Viego","Briar","Amumu","Camille","Kayn"],
-  tip:"La migliore posizione media tra le reroll, ma chiede tanti oggetti su tre carry."},
- {id:"vayne",n:"Vayne Colosso",type:9,d:"Media",avg:4.22,t4:56,w:14.4,p:.34,tr:[[JU,4],[TS,3],[RK,3],[BP,3],[PK,3],[RE,2],["Tango",1]],
-  u:[["Vayne","lw gr kf"],["Graves","hj sf st"],["Zac","pv ga su"],["Yorick","wa sv ga"],["Twisted Fate"],["Pyke"],["Gnar"],["Taric"],["Olaf"]],
-  early:["Vayne","Graves","Gnar","Taric","Olaf"],
-  tip:"Per Pyke devi chiudere un combattimento con 85 oro."},
- {id:"taliyah",n:"Taliyah Beach Pop",type:9,d:"Facile",avg:4.2,t4:56,w:14.1,p:.21,tr:[[BP,7],[RE,2],[FR,2],[EN,2],[JU,2],[IL,2]],
-  u:[["Taliyah","jg ra sh"],["Graves","hj st qs"],["Zac","wa ga cg"],["Yuumi","mo vs eb"],["Pyke"],["Syndra"],["Renekton"],["Illaoi"],["Taric"]],
-  early:["Graves","Syndra","Renekton","Illaoi","Taric"],
-  tip:"La comp completa usa un Emblema dei Beach Pop (Spatola + Lacrima)."},
- {id:"kayle",n:"Kayle Pentakill",type:9,d:"Media",avg:4.25,t4:54.9,w:13,p:.35,tr:[[PK,8],[RK,3],[AL,2],[JU,2],[SW,2]],
-  u:[["Kayle","rb jg vs"],["Locke","hj jg ep"],["Mordekaiser","gr bt en"],["Yorick","wa ga su"],["Viego"],["Swain"],["Karthus"],["Olaf"],["Gnar"]],
-  early:["Viego","Swain","Karthus","Olaf","Gnar"],
-  tip:"La comp completa usa un Emblema dei Pentakill (Spatola + M.C. Spada)."},
- {id:"sona",n:"Sona Arcanista",type:10,d:"Difficile",avg:4.05,t4:56.7,w:19.2,p:.07,tr:[[AL,2],[BG,2],[FR,2],[CH,2],[MG,2],[JZ,2],["Onda sintetica",1],["Magnate della discografia",1]],
-  u:[["Sona","bb jg ah"],["Mel","sh mo vs"],["Smeech","bt st tr"],["Dr. Mundo","wa sv ga"],["Leona"],["Garen"],["Galio"],["K'Sante"],["Swain"],["Nidalee"]],
-  early:["Leona","Galio","K'Sante","Swain"],
-  tip:"Sconsigliata ora: Sona si sblocca al livello 10 ed è giocata pochissimo (0,07%)."}
+ {id:"senna",n:"Senna True Damage",type:7,d:"Facile",avg:4.29,t4:53.1,w:29.8,p:.22,tr:[[TD,5],["Emo",1],["Stile libero",1],["Creatore di successi",2],[HS,1],[SL,2]],
+  u:[["Senna","sh sh ie"],["Akali","hj jg en"],["Yasuo","hj st ie"],["Amumu","sv ga cg"],["Yone"],["Ekko"],["Kennen"],["Xayah"]],
+  early:["Senna","Amumu","Yone","Ekko","Kennen"],
+  tip:"Akali si sblocca con 320 Grana True Damage. Yasuo chiede il livello 7 e 6 livelli stella unici di True Damage o Uccisore."}
 ];
 
-// Modalità Solo: topmeta.gg, patch 19.1c, Platinum+, ultime 24 ore
+// Modalità Solo: topmeta.gg, patch 19.2, Platinum+, ultime 24 ore
 const MS=[
- {id:"s-draven",n:"Draven Illbeats",tier:"S",type:7,d:"Facile",avg:4.08,t4:57.1,w:17.9,p:.15,tr:[[IL,4],[TS,3],[FR,2],[RK,3],[JU,2],[KD,3]],
-  u:[["Draven","sf sh ie"],["Kai'Sa","rb lw gr"],["Braum","sv ga cg"],["Swain","wa sv ga"],["Vayne"],["Illaoi"],["Olaf"],["Yuumi"]],
-  early:["Draven","Kai'Sa","Braum","Swain","Illaoi","Olaf"],
-  tip:"Draven porta il mid game. Vayne entra al livello 7 quando è sbloccata."},
- {id:"s-ashe",n:"Ashe Colosso",tier:"S",type:6,d:"Facile",avg:4.13,t4:58.9,w:9.1,p:.26,tr:[[JU,4],[AL,2],[CH,2],[HP,2],[BP,3],[SW,2]],
-  u:[["Ashe","lw db ie"],["Lulu","bb sh aa"],["Annie","ga ga cg"],["Syndra"],["Taric"],["Ziggs"],["Vi"],["Yorick"]],
+ {id:"s-dt",n:"Double Trouble Draven Illbeats",tier:"S",type:7,d:"Media",avg:4.03,t4:56.6,w:21.9,p:.01,tr:[[TS,3],["Tango",1],["Emo",1],[IL,2],[KD,3]],
+  u:[["Draven","bb sf ie"],["Kai'Sa","lw gr hg"],["Braum","wa sv ga"],["Amumu","wa sv ga"],["Twisted Fate"]],
+  early:["Draven","Kai'Sa","Braum","Amumu"],
+  tip:"Giocata pochissimo (0,01%): i dati sono pochi. Draven e Kai'Sa portano gli oggetti, Braum e Amumu i tank."},
+ {id:"s-qiyana",n:"Qiyana Rinnegato",tier:"S",type:6,d:"Difficile",avg:4.12,t4:57.5,w:14.8,p:.37,tr:[[RE,4],[KD,5],[BG,2],[JU,2],[HS,1],[TD,3]],
+  u:[["Qiyana","hj hj en"],["Evelynn","sf ra nt"],["Ekko","ev is su"],["Gragas","ev is su"],["Graves"],["Aurora"],["K'Sante"],["Kennen"]],
+  early:["Qiyana","Gragas","Ekko","K'Sante","Kennen"],
+  tip:"Reroll al livello 6, difficile. Evelynn si sblocca con 3 campioni K/DA o Rinnegati unici."},
+ {id:"s-ashe",n:"Ashe Colosso",tier:"S",type:6,d:"Facile",avg:4.14,t4:58.6,w:9.9,p:.28,tr:[[JU,4],[AL,2],[CH,2],[HP,2],[BP,3],[SW,2]],
+  u:[["Ashe","lw db ie"],["Lulu","bb sh aa"],["Annie","ga ga cg"],["Taric","wa sv ga"],["Syndra"],["Ziggs"],["Vi"],["Yorick"]],
   early:["Ashe","Lulu","Annie","Taric","Syndra","Ziggs"],
   tip:"Ziggs a 2 stelle con 1 oggetto sblocca Kobuko: con Ziggs e Kobuko attivi Hyperpop e fai i 10 lanci per Lulu."},
- {id:"s-jax",n:"Jax Guardia del corpo",tier:"S",type:6,d:"Facile",avg:4.14,t4:55.4,w:21.6,p:.6,tr:[[BG,6],[KD,5],["EDM",2],["Indie",1]],
-  u:[["Jax","bt sh tr"],["Seraphine","sh mo vs"],["Vi","bt st tr"],["Nasus","wa sv cg"],["Leona"],["K'Sante"],["Kennen"],["Lillia"]],
+ {id:"s-jax",n:"Jax Guardia del corpo",tier:"S",type:6,d:"Difficile",avg:4.16,t4:55.5,w:20,p:.57,tr:[[BG,6],["EDM",2],["Indie",1],[KD,5],[HS,1]],
+  u:[["Jax","bt sh tr"],["Seraphine","sh mo vs"],["Vi","bt st tr"],["Nasus","wa sv cg"],["Leona"],["K'Sante"],["Lillia"],["Kennen"]],
   early:["Jax","Nasus","Seraphine","K'Sante","Kennen","Lillia"],
   tip:"Fai i 4 aggiornamenti del negozio prima del carosello della fase 2: servono per sbloccare Seraphine."},
- {id:"s-kayle",n:"Kayle Colpocelere",tier:"S",type:9,d:"Media",avg:4.19,t4:56.9,w:10,p:.58,tr:[[SW,3],[JZ,3],[AL,2],[FR,2],[RK,3],[JU,2],[PK,3],["R&B",1]],
-  u:[["Kayle","sf gr jg"],["Mel","sh mo vs"],["Smeech","bt st tr"],["Yorick","wa sv ga"],["Locke"],["Bard"],["Swain"],["Galio"],["Olaf"]],
-  early:["Bard","Swain","Galio","Olaf"],
-  tip:"Kayle si sblocca al livello 7 con 4 campioni Pentakill o Colpocelere diversi."},
- {id:"s-jhin",n:"Jhin Classico",tier:"S",type:9,d:"Facile",avg:4.22,t4:54.9,w:15.1,p:.75,tr:[[CL,4],[JZ,3],[AL,2],["Creatore di successi",2],[BG,2],[FR,2],[EN,2],[HS,1],[SL,2],["R&B",1]],
-  u:[["Jhin","lw ie es"],["Smeech","bt st eh"],["Vladimir","bb ah mo"],["Thresh","sv ga cg"],["Mel"],["Galio"],["K'Sante"],["Lucian"],["Nasus"]],
-  early:["Lucian","Galio","K'Sante","Nasus"],
-  tip:"Vladimir si sblocca al livello 8 con un solo campione nelle due file davanti: tienilo in fondo."},
- {id:"s-mord",n:"Mordekaiser Pentakill",tier:"A",type:9,d:"Facile",avg:4.28,t4:54.1,w:12.3,p:.2,tr:[[PK,7],[AL,2],[RK,3],[JU,2],[SW,2]],
-  u:[["Mordekaiser","gr bt en"],["Kayle","rb jg vs"],["Yorick","wa sv ga"],["Locke","hj jg en"],["Viego"],["Karthus"],["Gnar"],["Olaf"],["Swain"]],
-  early:["Viego","Swain","Karthus","Olaf","Gnar"],
-  tip:"Mordekaiser si sblocca con 9 livelli stella unici di campioni Pentakill."},
- {id:"s-qiyana",n:"Qiyana Rinnegato",tier:"A",type:6,d:"Difficile",avg:4.31,t4:53.8,w:12.6,p:.33,tr:[[RE,4],[KD,5],[BG,2],[JU,2],[HS,1],[TD,3]],
-  u:[["Qiyana","hj hj en"],["Evelynn","sf ra nt"],["Graves","hj lw st"],["Gragas","ev is su"],["Aurora"],["Ekko"],["K'Sante"],["Kennen"]],
-  early:["Qiyana","Gragas","Evelynn","Ekko","K'Sante","Kennen"],
-  tip:"Reroll al livello 6, difficile: serve molto oro e fortuna. Evelynn si sblocca con 3 campioni K/DA o Rinnegati unici."},
- {id:"s-vayne",n:"Vayne Colosso",tier:"A",type:9,d:"Media",avg:4.34,t4:54.5,w:9.3,p:.59,tr:[[JU,4],[TS,3],[RK,3],[BP,3],[PK,3],[RE,2],["Tango",1]],
-  u:[["Vayne","lw gr kf"],["Graves","hj sf st"],["Pyke","hj st en"],["Zac","wa sv ga"],["Twisted Fate"],["Yorick"],["Gnar"],["Olaf"],["Taric"]],
-  early:["Vayne","Graves","Gnar","Taric","Olaf"],
-  tip:"Per Pyke devi chiudere un combattimento con 85 oro."}
+ {id:"s-xayah",n:"Xayah Gu Feng",tier:"S",type:9,d:"Difficile",avg:4.19,t4:53.7,w:20.5,p:.16,tr:[["Gu Feng",4],[MG,3],["Magnate della discografia",1],["Benedizione ventosa",1],["Creatore di successi",2],[BG,2],[HS,1],["Prodigio",2]],
+  u:[["Xayah","sc sh ie"],["Janna","sh mo vs"],["Lee Sin","bt st tr"],["Wukong","wa sv ga"],["Miss Fortune"],["Dr. Mundo"],["Alune"],["Leona"],["Jax"]],
+  early:["Jax","Leona","Xayah"],
+  tip:"Janna, Lee Sin e Wukong si sbloccano solo mentre schieri Xayah: 25 interessi, 40 danni ai giocatori, 25000 danni degli alleati."},
+ {id:"s-vayne",n:"Vayne Colpo strategico",tier:"S",type:9,d:"Media",avg:4.22,t4:56.7,w:12.1,p:.1,tr:[[TS,4],["Tango",1],[JU,4],[RK,3],[IL,2],[PK,3]],
+  u:[["Vayne","gr kf ie"],["Twisted Fate","gr jg hg"],["Zac","wa sv ga"],["Yorick","wa sv ga"],["Pyke"],["Draven"],["Braum"],["Gnar"],["Olaf"]],
+  early:["Draven","Braum","Gnar","Olaf"],
+  tip:"Vayne si sblocca al livello 7 con 5 livelli stella unici di campioni Rock o Colpo strategico."},
+ {id:"s-vayne2",n:"Vayne Colosso",tier:"S",type:9,d:"Difficile",avg:4.24,t4:56.4,w:10.8,p:.5,tr:[["Tango",1],[JU,4],[TS,3],[RE,2],[RK,3],[BP,3],[PK,3]],
+  u:[["Vayne","lw gr kf"],["Graves","hj sf st"],["Pyke","hj st en"],["Zac","wa sv ga"],["Twisted Fate"],["Yorick"],["Gnar"],["Taric"],["Olaf"]],
+  early:["Graves","Gnar","Taric","Olaf"],
+  tip:"Per Pyke devi chiudere un combattimento con 85 oro."},
+ {id:"s-mord",n:"Mordekaiser Pentakill",tier:"A",type:9,d:"Media",avg:4.27,t4:53,w:14.5,p:.14,tr:[["R&B",2],["Onda sintetica",1],["Mariachi",1],[CH,3],[PK,5],[AL,2],[JU,2]],
+  u:[["Mordekaiser","gr en qs"],["Mel","sh mo vs"],["Yorick","wa sv ga"],["Garen","st st ga"],["Nidalee"],["Rell"],["Viego"],["Karthus"],["Olaf"]],
+  early:["Garen","Viego","Karthus","Olaf"],
+  tip:"Mordekaiser si sblocca con 9 livelli stella unici di campioni Pentakill."}
 ];
 
 const STYLE={6:"Reroll al livello 6",7:"Reroll al livello 7",9:"Sali al livello 9",10:"Arriva al livello 10"};
@@ -524,7 +534,7 @@ let me="jax",her=null,filter="Tutte",prob=Object.keys(PROBS)[0];
 let sel={},side={me:"left",her:"left"},phase={me:"late",her:"late"},threat={me:"none",her:"none"};
 let done={},openAcc={},stepIdx={me:1,her:1},activeTab="me";
 let own={},undoSnap=null;
-let mode="duo",meS="s-draven";
+let mode="duo",meS="s-dt";
 
 try{
  const s=JSON.parse(localStorage.getItem("duo_v5"));
@@ -555,26 +565,26 @@ const items=c=>c.u.flatMap(x=>x[1]?x[1].split(" "):[]);
 const mainComps=c=>c.u[0][1].split(" ").flatMap(k=>IT[k].slice(1));
 const contested=(a,b)=>[...new Set(mainComps(a).filter(x=>mainComps(b).includes(x)))];
 const score=(a,b)=>b.avg+(b.d=="Media"?.12:b.d=="Difficile"?.6:0)+contested(a,b).length*.03+(a.type>=9&&b.type>=9?.15:0);
-const PAIR={jax:"draven",draven:"jax",ashe:"viego",viego:"ashe",vayne:"viego",taliyah:"jax",kayle:"jax",sona:"ashe"};
+const PAIR={dtdraven:"jax",jax:"dtdraven",ashe:"viego",viego:"ashe",draven:"viego",sona:"ashe",qiyana:"ashe",senna:"ashe"};
 const partners=a=>M.filter(c=>c!==a&&!shared(a,c).length).sort((x,y)=>(y.id==PAIR[a.id])-(x.id==PAIR[a.id])||score(a,x)-score(a,y));
 
 const FRONT={
- jax:["Jax","Vi","Nasus","Leona","K'Sante","Kennen","Lillia"],
- ashe:["Annie","Taric","Zac","Yorick"],
+ dtdraven:["Amumu"],
+ sona:["Dr. Mundo","Smeech","Leona","Garen","Galio","K'Sante","Swain"],
+ viego:["Viego","Briar","Yone","Amumu","Garen","Camille","Katarina"],
  draven:["Braum","Swain","Illaoi","Olaf"],
- viego:["Viego","Briar","Yone","Amumu","Garen","Camille","Kayn"],
- vayne:["Zac","Yorick","Graves","Pyke","Taric","Olaf"],
- taliyah:["Zac","Graves","Pyke","Renekton","Illaoi","Taric"],
- kayle:["Mordekaiser","Yorick","Viego","Swain","Olaf"],
- "s-draven":["Braum","Swain","Illaoi","Olaf"],
+ jax:["Jax","Vi","Nasus","Leona","K'Sante","Kennen","Lillia"],
+ qiyana:["Gragas","K'Sante","Kennen","Ekko"],
+ ashe:["Annie","Taric","Yorick","Vi"],
+ senna:["Amumu","Yone","Kennen","Ekko","Yasuo"],
+ "s-dt":["Amumu","Braum"],
+ "s-qiyana":["Gragas","K'Sante","Kennen","Ekko"],
  "s-ashe":["Annie","Taric","Yorick","Vi"],
  "s-jax":["Jax","Vi","Nasus","Leona","K'Sante","Kennen","Lillia"],
- "s-kayle":["Yorick","Swain","Galio","Olaf","Locke"],
- "s-jhin":["Thresh","Nasus","K'Sante","Galio"],
- "s-mord":["Mordekaiser","Yorick","Swain","Olaf","Viego"],
- "s-qiyana":["Gragas","K'Sante","Kennen","Ekko"],
- "s-vayne":["Zac","Yorick","Graves","Pyke","Taric","Olaf"],
- sona:["Dr. Mundo","Smeech","Leona","Garen","Galio","K'Sante","Swain"]
+ "s-xayah":["Wukong","Lee Sin","Dr. Mundo","Leona","Jax"],
+ "s-vayne":["Zac","Yorick","Pyke","Braum","Olaf","Gnar"],
+ "s-vayne2":["Zac","Yorick","Graves","Pyke","Taric","Olaf"],
+ "s-mord":["Mordekaiser","Yorick","Garen","Viego","Olaf","Rell"]
 };
 
 // Coordinate specchiate tenendo conto dello sfalsamento delle righe pari (2 e 4):
@@ -655,7 +665,7 @@ function buildBoard(c,who){
       ${isMain?`<span class="star-tag" title="Carry principale">⭐</span>`:""}
       ${ic?`<span class="item-dots" aria-hidden="true">${"<b></b>".repeat(ic)}</span>`:""}
     </span>
-    <span class="uname"><span class="l">${x[0].replace(" ","&nbsp;")}</span></span>
+    <span class="uname"><span class="l">${x[0]}</span></span>
   </button>`;
  }).join("");
 
@@ -723,7 +733,7 @@ function card(c,who){
        return `<details data-acc="${accKey}" ${isOpen?"open":""}><summary>${x[0]}</summary>${x[1].split(" ").map((k,idx)=>{
          const dk=`${who}:${c.id}:${x[0]}:${k}:${idx}`;
          const chk=Boolean(done[dk]);
-         return `<label class="item ${chk?"done":""}"><input type="checkbox" data-done="${dk}" ${chk?"checked":""}><div><b>${IT[k][0]}</b><div class="rec"><span>${IT[k][1]}</span>+<span>${IT[k][2]}</span></div></div></label>`;
+         return `<label class="item ${chk?"done":""}"><input type="checkbox" data-done="${dk}" ${chk?"checked":""}><div><b>${IT[k][0]}</b><div class="rec"><span>${IT[k][1]}</span>${IT[k][2]?`+<span>${IT[k][2]}</span>`:""}</div></div></label>`;
        }).join("")}</details>`;
      }).join("")}
    </div>
@@ -742,7 +752,7 @@ function setTitles(){
  $("h1sec").textContent=solo?"1. Scegli la comp":"1. Scegli la tua comp";
  $("h3sec").textContent=solo?"2. Controllo della comp":"3. Controllo di coppia";
  $("h4sec").textContent=solo?"3. Perdi nel finale?":"4. Perdete nel finale?";
- $("modeNote").textContent=solo?"Comp e statistiche Platinum+ di topmeta.gg (patch 19.1c, ultime 24 ore) per la partita normale a 8 giocatori. Topmeta non ha un filtro dedicato alla classificata.":"";
+ $("modeNote").textContent=solo?"Comp e statistiche Platinum+ di topmeta.gg (patch 19.2, ultime 24 ore) per la partita normale a 8 giocatori. Topmeta non ha un filtro dedicato alla classificata.":"";
 }
 function renderProbs(){
  const P=probs();
@@ -822,7 +832,7 @@ function fitNames(){
  document.querySelectorAll(".hex .uname").forEach(box=>{
   box.style.fontSize="";
   let fs=10.5;
-  const multi=box.textContent.trim().includes(" ");
+  const multi=box.dataset.edge==="1"&&box.textContent.trim().includes(" ");
   box.firstElementChild.style.whiteSpace=multi?"normal":"nowrap";
   while(box.scrollWidth>box.clientWidth+1&&fs>9){fs-=.5;box.style.fontSize=fs+"px";}
  });
